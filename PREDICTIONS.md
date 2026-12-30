@@ -1,0 +1,17 @@
+# Predictions, written before the bigger models were run
+
+Written by Claude, the AI assistant used in this project, on 30 December 2026. First version about 5:10 pm IST, final version about 6:15 pm IST. Only GPT-2 small had results by then. (Qwen2.5-1.5B had two runs that were stopped before any score, an early small test in which the lenses were read wrongly, and one run that crashed before any score.)
+
+**What changed at 6:15 pm:** GPT-2 showed that a lens fitted on real removals alone does at least as well as a J-lens corrected with removals, and that it has to be fitted on mixed text. So "our lens" is now the removal lens, fitted on 20,000 pieces of five kinds of text.
+
+**Models still to run:** Qwen2.5-1.5B-Instruct, Qwen3-4B, Llama 3.1 8B, each at five depths.
+
+**Main measure:** a lens names ten words. How many are among the 5% most pushed up when the thought is really taken away? Chance is 5%. "Later" means the 15 words after the next one. Scores are averaged over seven kinds of text.
+
+1. Later words: the removal lens beats the J-lens at most depths in all three models, by 5 points or more on average in the two Qwen models. In Llama the gain is smaller or missing, because 20,000 removals are few for a state of 4,096 numbers.
+2. In Qwen2.5-1.5B it also beats the R-lens and the J++ lens at every depth.
+3. On the three kinds of text it was never fitted on, the gain is smaller but still above zero in Qwen2.5-1.5B.
+4. Next word: the removal lens beats the logit lens at every depth but the last one or two.
+5. The stand-out score (how far the ten words stand out from the rest) sorts J-lens readings: the top third beats the bottom third by 10 points or more at most depths in all three models.
+6. Steps the model never writes down: the J-lens shows them in its top ten at least as often as the removal lens does.
+7. In Llama, for sums like (13 + 8) * 2, the J-lens shows the middle result in its top ten for more than half of the sums the model gets right.

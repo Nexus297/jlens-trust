@@ -1,0 +1,192 @@
+{
+ "2": {
+  "5 words, top 1%": {
+   "J-lens": 24.1,
+   "removal lens": 31.1
+  },
+  "5 words, top 5%": {
+   "J-lens": 35.3,
+   "removal lens": 47.8
+  },
+  "5 words, top 10%": {
+   "J-lens": 42.7,
+   "removal lens": 57.8
+  },
+  "10 words, top 1%": {
+   "J-lens": 20.1,
+   "removal lens": 26.7
+  },
+  "10 words, top 5%": {
+   "J-lens": 31.7,
+   "removal lens": 42.7
+  },
+  "10 words, top 10%": {
+   "J-lens": 39.7,
+   "removal lens": 52.8
+  },
+  "25 words, top 1%": {
+   "J-lens": 15.4,
+   "removal lens": 20.8
+  },
+  "25 words, top 5%": {
+   "J-lens": 26.6,
+   "removal lens": 37.7
+  },
+  "25 words, top 10%": {
+   "J-lens": 35.2,
+   "removal lens": 48.4
+  }
+ },
+ "4": {
+  "5 words, top 1%": {
+   "J-lens": 34.3,
+   "removal lens": 39.8
+  },
+  "5 words, top 5%": {
+   "J-lens": 45.6,
+   "removal lens": 56.0
+  },
+  "5 words, top 10%": {
+   "J-lens": 52.1,
+   "removal lens": 64.0
+  },
+  "10 words, top 1%": {
+   "J-lens": 29.7,
+   "removal lens": 34.7
+  },
+  "10 words, top 5%": {
+   "J-lens": 42.2,
+   "removal lens": 51.5
+  },
+  "10 words, top 10%": {
+   "J-lens": 50.0,
+   "removal lens": 60.8
+  },
+  "25 words, top 1%": {
+   "J-lens": 22.4,
+   "removal lens": 27.6
+  },
+  "25 words, top 5%": {
+   "J-lens": 36.4,
+   "removal lens": 46.4
+  },
+  "25 words, top 10%": {
+   "J-lens": 45.2,
+   "removal lens": 56.9
+  }
+ },
+ "6": {
+  "5 words, top 1%": {
+   "J-lens": 43.0,
+   "removal lens": 45.5
+  },
+  "5 words, top 5%": {
+   "J-lens": 56.8,
+   "removal lens": 63.1
+  },
+  "5 words, top 10%": {
+   "J-lens": 64.8,
+   "removal lens": 71.0
+  },
+  "10 words, top 1%": {
+   "J-lens": 37.5,
+   "removal lens": 40.3
+  },
+  "10 words, top 5%": {
+   "J-lens": 52.9,
+   "removal lens": 58.8
+  },
+  "10 words, top 10%": {
+   "J-lens": 61.9,
+   "removal lens": 68.0
+  },
+  "25 words, top 1%": {
+   "J-lens": 30.7,
+   "removal lens": 32.7
+  },
+  "25 words, top 5%": {
+   "J-lens": 47.9,
+   "removal lens": 53.1
+  },
+  "25 words, top 10%": {
+   "J-lens": 57.4,
+   "removal lens": 63.6
+  }
+ },
+ "8": {
+  "5 words, top 1%": {
+   "J-lens": 51.3,
+   "removal lens": 55.6
+  },
+  "5 words, top 5%": {
+   "J-lens": 71.0,
+   "removal lens": 72.6
+  },
+  "5 words, top 10%": {
+   "J-lens": 78.5,
+   "removal lens": 79.8
+  },
+  "10 words, top 1%": {
+   "J-lens": 46.8,
+   "removal lens": 50.5
+  },
+  "10 words, top 5%": {
+   "J-lens": 67.5,
+   "removal lens": 68.9
+  },
+  "10 words, top 10%": {
+   "J-lens": 75.8,
+   "removal lens": 77.5
+  },
+  "25 words, top 1%": {
+   "J-lens": 38.4,
+   "removal lens": 41.1
+  },
+  "25 words, top 5%": {
+   "J-lens": 61.2,
+   "removal lens": 62.7
+  },
+  "25 words, top 10%": {
+   "J-lens": 71.7,
+   "removal lens": 73.2
+  }
+ },
+ "10": {
+  "5 words, top 1%": {
+   "J-lens": 53.7,
+   "removal lens": 67.4
+  },
+  "5 words, top 5%": {
+   "J-lens": 75.2,
+   "removal lens": 84.5
+  },
+  "5 words, top 10%": {
+   "J-lens": 84.3,
+   "removal lens": 90.0
+  },
+  "10 words, top 1%": {
+   "J-lens": 48.4,
+   "removal lens": 61.1
+  },
+  "10 words, top 5%": {
+   "J-lens": 71.8,
+   "removal lens": 81.3
+  },
+  "10 words, top 10%": {
+   "J-lens": 81.3,
+   "removal lens": 88.2
+  },
+  "25 words, top 1%": {
+   "J-lens": 40.0,
+   "removal lens": 51.4
+  },
+  "25 words, top 5%": {
+   "J-lens": 66.1,
+   "removal lens": 75.8
+  },
+  "25 words, top 10%": {
+   "J-lens": 77.1,
+   "removal lens": 84.4
+  }
+ }
+}
