@@ -2,6 +2,14 @@
 Usage: python experiments/page_examples.py OUT.json results/MODEL ..."""
 import json, os, sys
 
+
+def shown(word):
+    """What to print for a word. Blank ones need a name, or nothing would be visible."""
+    if word.strip():
+        return word.strip()
+    return "(new line)" if "\n" in word else "(space)"
+
+
 pages = {}
 for folder in sys.argv[2:]:
     data = json.load(open(f"{folder}/examples.json"))
@@ -15,8 +23,8 @@ for folder in sys.argv[2:]:
             skipped += 1
             continue
         rounds.append({"kind": e["kind"], "before": e["before"].strip(), "word": e["word"].strip(), "after": e["after"].rstrip(),
-                       "j": [[w.strip() or "(space)" for w in lenses["J-lens"]["words"]], [int(r) for r in lenses["J-lens"]["right"]]],
-                       "r": [[w.strip() or "(space)" for w in lenses["ours"]["words"]], [int(r) for r in lenses["ours"]["right"]]]})
+                       "j": [[shown(w) for w in lenses["J-lens"]["words"]], [int(r) for r in lenses["J-lens"]["right"]]],
+                       "r": [[shown(w) for w in lenses["ours"]["words"]], [int(r) for r in lenses["ours"]["right"]]]})
     pages[os.path.basename(folder.rstrip("/"))] = {"block": int(middle), "blocks": data["blocks"], "rounds": rounds}
     j = sum(sum(r["j"][1]) for r in rounds) / len(rounds)
     ours = sum(sum(r["r"][1]) for r in rounds) / len(rounds)

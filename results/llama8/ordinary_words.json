@@ -1,0 +1,66 @@
+{
+ "model": "unsloth/Meta-Llama-3.1-8B",
+ "ordinary words": 7851,
+ "blocks": {
+  "7": {
+   "all words": {
+    "the word itself": 0.13442857563495636,
+    "J-lens": 0.14000001549720764,
+    "removal: later": 0.3773571252822876
+   },
+   "ordinary words": {
+    "the word itself": 0.10699999332427979,
+    "J-lens": 0.13457141816616058,
+    "removal: later": 0.30149999260902405
+   }
+  },
+  "12": {
+   "all words": {
+    "the word itself": 0.24014286696910858,
+    "J-lens": 0.2554285526275635,
+    "removal: later": 0.406499981880188
+   },
+   "ordinary words": {
+    "the word itself": 0.16464287042617798,
+    "J-lens": 0.2737143039703369,
+    "removal: later": 0.3402143120765686
+   }
+  },
+  "17": {
+   "all words": {
+    "the word itself": 0.2850714325904846,
+    "J-lens": 0.35357141494750977,
+    "removal: later": 0.5098571181297302
+   },
+   "ordinary words": {
+    "the word itself": 0.20592857897281647,
+    "J-lens": 0.4607856869697571,
+    "removal: later": 0.5607143044471741
+   }
+  },
+  "22": {
+   "all words": {
+    "the word itself": 0.28278571367263794,
+    "J-lens": 0.49214285612106323,
+    "removal: later": 0.5972143411636353
+   },
+   "ordinary words": {
+    "the word itself": 0.21728572249412537,
+    "J-lens": 0.6313571333885193,
+    "removal: later": 0.7007142901420593
+   }
+  },
+  "27": {
+   "all words": {
+    "the word itself": 0.2566428780555725,
+    "J-lens": 0.6079999804496765,
+    "removal: later": 0.7069286108016968
+   },
+   "ordinary words": {
+    "the word itself": 0.17642857134342194,
+    "J-lens": 0.7317143082618713,
+    "removal: later": 0.797285795211792
+   }
+  }
+ }
+}

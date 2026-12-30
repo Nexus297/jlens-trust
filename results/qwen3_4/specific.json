@@ -1,0 +1,65 @@
+{
+ "model": "Qwen/Qwen3-4B",
+ "blocks": {
+  "8": {
+   "J-lens": {
+    "as it is": 0.2831428647041321,
+    "wrong thought": 0.21857142448425293,
+    "special words": 0.16707143187522888
+   },
+   "removal: later": {
+    "as it is": 0.4592142701148987,
+    "wrong thought": 0.28521430492401123,
+    "special words": 0.3255714476108551
+   }
+  },
+  "13": {
+   "J-lens": {
+    "as it is": 0.2637142837047577,
+    "wrong thought": 0.12314286082983017,
+    "special words": 0.23035714030265808
+   },
+   "removal: later": {
+    "as it is": 0.4773571193218231,
+    "wrong thought": 0.267857164144516,
+    "special words": 0.3547142744064331
+   }
+  },
+  "19": {
+   "J-lens": {
+    "as it is": 0.3675714135169983,
+    "wrong thought": 0.14485713839530945,
+    "special words": 0.328642874956131
+   },
+   "removal: later": {
+    "as it is": 0.5040714740753174,
+    "wrong thought": 0.23964282870292664,
+    "special words": 0.4170714318752289
+   }
+  },
+  "25": {
+   "J-lens": {
+    "as it is": 0.5788571834564209,
+    "wrong thought": 0.16300000250339508,
+    "special words": 0.5104285478591919
+   },
+   "removal: later": {
+    "as it is": 0.7582857012748718,
+    "wrong thought": 0.3692142963409424,
+    "special words": 0.5997143387794495
+   }
+  },
+  "31": {
+   "J-lens": {
+    "as it is": 0.7360000014305115,
+    "wrong thought": 0.154285728931427,
+    "special words": 0.651642918586731
+   },
+   "removal: later": {
+    "as it is": 0.8007141947746277,
+    "wrong thought": 0.3002142906188965,
+    "special words": 0.7251428365707397
+   }
+  }
+ }
+}
