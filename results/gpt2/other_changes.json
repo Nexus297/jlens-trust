@@ -1,0 +1,116 @@
+{
+ "model": "openai-community/gpt2",
+ "texts per kind": 100,
+ "blocks": {
+  "2": {
+   "removed": {
+    "J-lens": 0.2904285490512848,
+    "slope: later": 0.2822857201099396,
+    "removal: later": 0.45414283871650696
+   },
+   "swapped": {
+    "J-lens": 0.311857134103775,
+    "slope: later": 0.3261428475379944,
+    "removal: later": 0.3328571319580078
+   },
+   "doubled": {
+    "J-lens": 0.1770000010728836,
+    "slope: later": 0.19185714423656464,
+    "removal: later": 0.15285713970661163
+   },
+   "trimmed": {
+    "J-lens": 0.15614284574985504,
+    "slope: later": 0.16699999570846558,
+    "removal: later": 0.15000000596046448
+   }
+  },
+  "4": {
+   "removed": {
+    "J-lens": 0.39814284443855286,
+    "slope: later": 0.3969999849796295,
+    "removal: later": 0.5384286046028137
+   },
+   "swapped": {
+    "J-lens": 0.42014285922050476,
+    "slope: later": 0.44757139682769775,
+    "removal: later": 0.4828571379184723
+   },
+   "doubled": {
+    "J-lens": 0.19700001180171967,
+    "slope: later": 0.21257145702838898,
+    "removal: later": 0.19200001657009125
+   },
+   "trimmed": {
+    "J-lens": 0.23171427845954895,
+    "slope: later": 0.23899997770786285,
+    "removal: later": 0.2550000250339508
+   }
+  },
+  "6": {
+   "removed": {
+    "J-lens": 0.5255714654922485,
+    "slope: later": 0.5252856612205505,
+    "removal: later": 0.6211428642272949
+   },
+   "swapped": {
+    "J-lens": 0.5071428418159485,
+    "slope: later": 0.5547143220901489,
+    "removal: later": 0.600428581237793
+   },
+   "doubled": {
+    "J-lens": 0.24657142162322998,
+    "slope: later": 0.27728572487831116,
+    "removal: later": 0.25999999046325684
+   },
+   "trimmed": {
+    "J-lens": 0.25599998235702515,
+    "slope: later": 0.2745714485645294,
+    "removal: later": 0.2904285490512848
+   }
+  },
+  "8": {
+   "removed": {
+    "J-lens": 0.6497142910957336,
+    "slope: later": 0.6665714979171753,
+    "removal: later": 0.7328571677207947
+   },
+   "swapped": {
+    "J-lens": 0.592571496963501,
+    "slope: later": 0.6725714206695557,
+    "removal: later": 0.6925714015960693
+   },
+   "doubled": {
+    "J-lens": 0.23100002110004425,
+    "slope: later": 0.2954285442829132,
+    "removal: later": 0.32771429419517517
+   },
+   "trimmed": {
+    "J-lens": 0.353857159614563,
+    "slope: later": 0.40385717153549194,
+    "removal: later": 0.4432857036590576
+   }
+  },
+  "10": {
+   "removed": {
+    "J-lens": 0.7298572063446045,
+    "slope: later": 0.8002857565879822,
+    "removal: later": 0.847428560256958
+   },
+   "swapped": {
+    "J-lens": 0.5947142839431763,
+    "slope: later": 0.74657142162323,
+    "removal: later": 0.7882856726646423
+   },
+   "doubled": {
+    "J-lens": 0.24699999392032623,
+    "slope: later": 0.5607143044471741,
+    "removal: later": 0.6065714359283447
+   },
+   "trimmed": {
+    "J-lens": 0.4449999928474426,
+    "slope: later": 0.6378571391105652,
+    "removal: later": 0.6970000267028809
+   }
+  }
+ }
+}

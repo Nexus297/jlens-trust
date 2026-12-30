@@ -21,3 +21,11 @@ Written by Claude, the AI assistant used in this project, on 30 December 2026. F
 Prediction 5 failed in Qwen2.5-1.5B: the stand-out score only sorts readings in GPT-2. A second look at GPT-2 turned up another free sign: **agreement**, meaning how well the J-lens and the removal lens agree at the same spot. It has only been tried on GPT-2 so far.
 
 8. Agreement sorts J-lens readings in Qwen2.5-1.5B, Llama 3.1 8B and Qwen3-4B too: rank correlation 0.25 or more with the share of right words at most depths in each.
+
+## Added at about 8:45 pm IST, after two more checks on GPT-2
+
+GPT-2 showed that the removal lens carries over from removing a thought to swapping it with another text's thought, but not to making it twice as strong or a fifth weaker. The bigger models had not been tested on this yet.
+
+9. Swapped thoughts: the removal lens names more right words than the J-lens at most depths in Qwen2.5-1.5B, Qwen3-4B and Llama 3.1 8B, with a smaller gain than for removals.
+10. Doubled or slightly weakened thoughts: in the first half of each model, both lenses get fewer right words than for removals, and neither is ahead by more than 5 points.
+11. The gain is about each thought and not about words that most thoughts push up: after the general habit is taken away, at least half of the gain is left at most depths in each model.
