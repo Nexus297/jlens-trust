@@ -16,7 +16,7 @@ SLOT, AFTER, LENGTH = 16, 15, 32
 device = "cuda" if torch.cuda.is_available() else "cpu"
 model = Model(name, device)
 vocab = common_words(model.tok, model.word_rows.shape[0]).to(device)
-rows = model.word_rows[vocab]; rows = rows - rows.mean(0)
+rows = model.word_rows[vocab].float(); rows = rows - rows.mean(0)
 texts = pieces(model.tok, TEST["wikipedia"], LENGTH, 600 + n + k, seed=5)
 home, others = texts[600:600 + n], texts[600 + n:]
 blank = average_state(model, mixed(model.tok, LENGTH, 4000), SLOT, AFTER, blocks, 100)

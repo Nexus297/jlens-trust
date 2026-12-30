@@ -24,21 +24,21 @@ def say(*a): print(f"[{time.time()-start:5.0f}s]", *a, flush=True)
 
 model = Model(name, device, torch.bfloat16 if half else torch.float32)
 vocab = common_words(model.tok, model.word_rows.shape[0]).to(device)
-rows = model.word_rows[vocab]; rows = rows - rows.mean(0)
+rows = model.word_rows[vocab].float(); rows = rows - rows.mean(0)
 def words(final): return final.to(device).float() @ rows.T
 everything = mixed(model.tok, LENGTH, n + slope_texts + 1000)
 texts, slope_ids, check_texts = everything[:n], everything[n:n + slope_texts], everything[-1000:]          # no overlap
 say("loaded", name, "with", len(model.blocks), "blocks")
 
 blank = average_state(model, texts[:4000], SLOT, AFTER, blocks, BATCH)
-data = removals(model, texts, SLOT, AFTER, blocks, blank, BATCH, store=torch.float16); say("removed", n, "thoughts at", len(blocks), "depths")
+data = removals(model, texts, SLOT, AFTER, blocks, blank, BATCH, store="cpu"); say("removed", n, "thoughts at", len(blocks), "depths")
 check = removals(model, check_texts, SLOT, AFTER, blocks, blank, BATCH)
 tables = {}
 for t in TIMES:
     for b in blocks:
-        thoughts, held_out = data[b]["state"].float() - blank[b], check[b]["state"] - blank[b]
+        thoughts, held_out = data[b]["state"].to(device).float() - blank[b], check[b]["state"] - blank[b]
         real = words(check[b][t])
-        M, s = fit_best(thoughts, data[b][t], held_out, lambda guess: match(words(guess), real).mean().item())
+        M, s = fit_best(thoughts, data[b][t].to(device), held_out, lambda guess: match(words(guess), real).mean().item())
         tables.setdefault("removal: " + t, {})[b] = M.half().cpu()
         say(f"{t}: after block {b+1}, strength {s}")
 os.makedirs(out, exist_ok=True)

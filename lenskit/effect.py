@@ -17,12 +17,12 @@ def average_state(model, texts, slot, after, blocks, batch):
     return {b: (total[b] / len(texts)).float() for b in blocks}
 
 
-def removals(model, texts, slot, after, blocks, blank, batch, nudge=0.0, store=torch.float32):
+def removals(model, texts, slot, after, blocks, blank, batch, nudge=0.0, store=None):
     """Take the thought out of its own sentence. For each block: the state that was there, and what changed ("now", "later").
     With `nudge` (say 0.05), also measure what adding and removing 5% of the thought does.
-    `store=torch.float16` halves the memory needed for thousands of texts."""
+    With `store="cpu"`, results are kept small and outside the GPU, which thousands of texts need."""
     out = {b: {} for b in blocks}
-    def add(b, name, value): out[b].setdefault(name, []).append(value.to(store))
+    def add(b, name, value): out[b].setdefault(name, []).append(value.half().cpu() if store == "cpu" else value)
     for i in range(0, len(texts), batch):
         x = texts[i:i + batch]
         with_it, state = model.clean(x, slot, after, blocks)

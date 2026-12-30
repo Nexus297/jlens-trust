@@ -23,7 +23,7 @@ class Model:
         self.core = getattr(core, "language_model", core)          # some models wrap the text part
         self.blocks = self.core.h if hasattr(self.core, "h") else self.core.layers
         self.norm = self.core.ln_f if hasattr(self.core, "ln_f") else self.core.norm      # the last scaling step
-        self.word_rows = self.lm.lm_head.weight.detach().float()   # one row per vocabulary word
+        self.word_rows = self.lm.lm_head.weight.detach()           # one row per vocabulary word
         self.width = self.word_rows.shape[1]
 
     def split(self, final, slot, after):

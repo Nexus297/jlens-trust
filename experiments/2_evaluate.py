@@ -12,7 +12,7 @@ name, folder, stem, kinds, lensfile, out = sys.argv[1:7]; small = "small" in sys
 device = "cuda" if torch.cuda.is_available() else "cpu"; torch.backends.cuda.matmul.allow_tf32 = True; start = time.time(); say = lambda *a: print(f"[{time.time()-start:5.0f}s]", *a, flush=True)
 SLOT, AFTER, LENGTH, BATCH, NUDGE = 16, 15, 32, 100, 0.05
 half = "half" in sys.argv
-model = Model(name, device, torch.bfloat16 if half else torch.float32); vocab = common_words(model.tok, model.word_rows.shape[0]).to(device); rows = model.word_rows[vocab]; rows = rows - rows.mean(0); words = lambda f: f.float().to(device) @ rows.T
+model = Model(name, device, torch.bfloat16 if half else torch.float32); vocab = common_words(model.tok, model.word_rows.shape[0]).to(device); rows = model.word_rows[vocab].float(); rows = rows - rows.mean(0); words = lambda f: f.float().to(device) @ rows.T
 saved = torch.load(lensfile, weights_only=True); blocks = sorted(saved["blank"]); blank = {b: v.float().to(device) for b, v in saved["blank"].items()}
 L = {"logit lens": ({b: torch.eye(model.width, device=device) for b in blocks}, True)}                       # name: (tables, is it fitted before the last norm?)
 for k in kinds: P = published(k, folder, stem); L[k] = ({b: P[b].float().to(device) for b in blocks}, True)
@@ -39,7 +39,7 @@ for s, (ids, slot, after) in sets.items():
             real = words(T[b][t]); R = {**reads, "J-lens, usual reading": usual}
             if s == "home":
                 if not half: R["nudge in this sentence"] = words(T[b]["nudge " + t])
-                R["the word itself"] = words(model.word_rows[ids[:, slot].to(device)])
+                R["the word itself"] = words(model.word_rows[ids[:, slot].to(device)].float())
             for k, q in R.items():
                 m, h = match(q, real), hits(q, real); keep[(s, b + 1, t, k)] = torch.stack([m, h, unit(q).topk(10).values.mean(-1)]).half().cpu()
                 res.setdefault(k, {})[t] = dict(match=m.mean().item(), hits=h.mean().item(), found=((unit(q) @ unit(real).T).argmax(0) == torch.arange(len(q), device=device)).float().mean().item())

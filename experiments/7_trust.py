@@ -17,7 +17,7 @@ device = "cuda" if torch.cuda.is_available() else "cpu"
 torch.backends.cuda.matmul.allow_tf32 = True
 model = Model(name, device, torch.bfloat16 if "half" in sys.argv else torch.float32)
 vocab = common_words(model.tok, model.word_rows.shape[0]).to(device)
-rows = model.word_rows[vocab]; rows = rows - rows.mean(0)
+rows = model.word_rows[vocab].float(); rows = rows - rows.mean(0)
 def words(final): return final.float() @ rows.T
 saved = torch.load(lensfile, weights_only=True); blocks = sorted(saved["blank"]); blank = {b: v.float().to(device) for b, v in saved["blank"].items()}
 J = published("J-lens", folder, stem); J = {b: J[b].float().to(device) for b in blocks}; M = {b: saved["tables"]["removal: later"][b].float().to(device) for b in blocks}

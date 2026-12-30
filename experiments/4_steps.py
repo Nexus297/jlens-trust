@@ -10,7 +10,7 @@ name, folder, stem, kinds, lensfile, out = sys.argv[1:7]; kinds = kinds.split(",
 model = Model(name, device, torch.bfloat16 if "half" in sys.argv else torch.float32)
 saved = torch.load(lensfile, weights_only=True); blocks = sorted(saved["blank"]); blank = {b: v.float().to(device) for b, v in saved["blank"].items()}
 P = {k: published(k, folder, stem) for k in kinds}; P = {k: {b: P[k][b].float().to(device) for b in blocks} for k in kinds}
-eye = torch.eye(model.width, device=device); tables = {k: {b: t.float().to(device) for b, t in T.items()} for k, T in saved["tables"].items()}
+all_rows = model.word_rows.float(); eye = torch.eye(model.width, device=device); tables = {k: {b: t.float().to(device) for b, t in T.items()} for k, T in saved["tables"].items()}
 def token(w): return model.tok(w, add_special_tokens=False).input_ids
 
 
@@ -29,7 +29,7 @@ def readings(question):
         R["logit lens", b] = read(model, eye, h, blank[b], True)
         for k in kinds: R[k, b] = read(model, P[k][b], h, blank[b], True); R[k + " (usual way, blank not subtracted)", b] = model.norm((h @ P[k][b].T).to(next(model.norm.parameters()).dtype)).float()
         for k, T in tables.items(): R[k, b] = read(model, T[b], h, blank[b], False)
-    return (final @ model.word_rows.T).argmax().item(), {key: (v @ model.word_rows.T)[0] for key, v in R.items()}
+    return (final @ all_rows.T).argmax().item(), {key: (v @ all_rows.T)[0] for key, v in R.items()}
 
 
 result = {"model": name}

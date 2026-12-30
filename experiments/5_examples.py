@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from lenskit.effect import removals
 from lenskit.lens import published, read
 from lenskit.model import Model
-from lenskit.score import unit
+from lenskit.score import match, unit
 from lenskit.text import TEST, common_words, pieces
 
 name, folder, stem, kind, lensfile, ours, out = sys.argv[1:8]
@@ -14,7 +14,7 @@ SLOT, AFTER, LENGTH = 16, 15, 32
 device = "cuda" if torch.cuda.is_available() else "cpu"
 model = Model(name, device, torch.bfloat16 if "half" in sys.argv else torch.float32)
 vocab = common_words(model.tok, model.word_rows.shape[0]).to(device)
-rows = model.word_rows[vocab]; rows = rows - rows.mean(0)
+rows = model.word_rows[vocab].float(); rows = rows - rows.mean(0)
 def words(final): return final.float().to(device) @ rows.T
 saved = torch.load(lensfile, weights_only=True); blocks = sorted(saved["blank"]); blank = {b: v.float().to(device) for b, v in saved["blank"].items()}
 J = published(kind, folder, stem)
@@ -32,8 +32,9 @@ for source, how_many in (("wikipedia", 24), ("news", 12), ("stories", 12), ("cha
         guesses = {"J-lens": words(read(model, J[b].float().to(device), T[b]["state"], blank[b], True))}
         g = words(read(model, saved["tables"][ours][b].float().to(device), T[b]["state"], blank[b], False))
         guesses["ours"] = g
+        agree = match(guesses["J-lens"], guesses["ours"])
         for i in range(len(texts)):
-            row = {"really": [model.tok.decode([vocab[j].item()]) for j in real[i].topk(10).indices]}
+            row = {"agree": round(agree[i].item(), 3), "really": [model.tok.decode([vocab[j].item()]) for j in real[i].topk(10).indices]}
             for k, q in guesses.items():
                 best = q[i].topk(10).indices
                 row[k] = dict(words=[model.tok.decode([vocab[j].item()]) for j in best], right=[bool((real[i] > real[i][j]).sum() < top) for j in best], stand_out=round((unit(q[i]).topk(10).values.mean() * len(vocab) ** 0.5).item(), 2))

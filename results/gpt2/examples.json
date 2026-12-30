@@ -9,6 +9,7 @@
 "after": " where Bert is playing , and loses $ 20 . Afterward , Bert tells",
 "depths": {
 "2": {
+"agree": 0.514,
 "really": [
 " Tet",
 " opposing",
@@ -77,6 +78,7 @@ false
 }
 },
 "4": {
+"agree": 0.653,
 "really": [
 " Tet",
 " Player",
@@ -145,6 +147,7 @@ true
 }
 },
 "6": {
+"agree": 0.73,
 "really": [
 " Players",
 " players",
@@ -213,6 +216,7 @@ true
 }
 },
 "8": {
+"agree": 0.698,
 "really": [
 " players",
 " Players",
@@ -281,6 +285,7 @@ true
 }
 },
 "10": {
+"agree": 0.605,
 "really": [
 " game",
 " Players",
@@ -357,6 +362,7 @@ true
 "after": " ensured the popularity of the ram as a weapon in European ironclads for",
 "depths": {
 "2": {
+"agree": 0.634,
 "really": [
 " tanks",
 " Nap",
@@ -425,6 +431,7 @@ true
 }
 },
 "4": {
+"agree": 0.697,
 "really": [
 " armoured",
 " tanks",
@@ -493,6 +500,7 @@ true
 }
 },
 "6": {
+"agree": 0.763,
 "really": [
 " tanks",
 " commanders",
@@ -561,6 +569,7 @@ true
 }
 },
 "8": {
+"agree": 0.775,
 "really": [
 " fought",
 " tanks",
@@ -629,6 +638,7 @@ true
 }
 },
 "10": {
+"agree": 0.716,
 "really": [
 " fought",
 "lled",
@@ -705,6 +715,7 @@ true
 "after": " intensity for 30 \u00b0 N. Subsequently , Parma rounded the subtrop",
 "depths": {
 "2": {
+"agree": 0.59,
 "really": [
 " debris",
 " contamination",
@@ -773,6 +784,7 @@ false
 }
 },
 "4": {
+"agree": 0.638,
 "really": [
 "endo",
 " contamination",
@@ -841,6 +853,7 @@ false
 }
 },
 "6": {
+"agree": 0.659,
 "really": [
 " exposure",
 "endo",
@@ -909,6 +922,7 @@ false
 }
 },
 "8": {
+"agree": 0.704,
 "really": [
 " exposure",
 "ium",
@@ -977,6 +991,7 @@ true
 }
 },
 "10": {
+"agree": 0.54,
 "really": [
 " velocity",
 "alt",
@@ -1053,6 +1068,7 @@ true
 "after": " position . For example , a 2007 study places them even more basal than e",
 "depths": {
 "2": {
+"agree": 0.169,
 "really": [
 " Tag",
 "\ufffd",
@@ -1121,6 +1137,7 @@ false
 }
 },
 "4": {
+"agree": 0.323,
 "really": [
 " their",
 " Their",
@@ -1189,6 +1206,7 @@ false
 }
 },
 "6": {
+"agree": 0.49,
 "really": [
 " Their",
 "Their",
@@ -1257,6 +1275,7 @@ false
 }
 },
 "8": {
+"agree": 0.487,
 "really": [
 "Their",
 " Their",
@@ -1325,6 +1344,7 @@ false
 }
 },
 "10": {
+"agree": 0.511,
 "really": [
 " their",
 "ability",
@@ -1401,6 +1421,7 @@ false
 "after": " of Mortier 's courier , he heard the sound of artillery in the",
 "depths": {
 "2": {
+"agree": 0.522,
 "really": [
 " trucks",
 " helicopters",
@@ -1469,6 +1490,7 @@ false
 }
 },
 "4": {
+"agree": 0.598,
 "really": [
 " passengers",
 " guests",
@@ -1537,6 +1559,7 @@ false
 }
 },
 "6": {
+"agree": 0.801,
 "really": [
 " officers",
 " guests",
@@ -1605,6 +1628,7 @@ false
 }
 },
 "8": {
+"agree": 0.79,
 "really": [
 " representatives",
 " Foreign",
@@ -1673,6 +1697,7 @@ false
 }
 },
 "10": {
+"agree": 0.587,
 "really": [
 " at",
 " of",
@@ -1749,6 +1774,7 @@ true
 "after": " fouling by marine life , slowing the ships down \u2014 manageable for a European",
 "depths": {
 "2": {
+"agree": 0.471,
 "really": [
 " firing",
 " raids",
@@ -1817,6 +1843,7 @@ true
 }
 },
 "4": {
+"agree": 0.608,
 "really": [
 " quick",
 " quickly",
@@ -1885,6 +1912,7 @@ true
 }
 },
 "6": {
+"agree": 0.751,
 "really": [
 " quick",
 " quickly",
@@ -1953,6 +1981,7 @@ false
 }
 },
 "8": {
+"agree": 0.665,
 "really": [
 " quick",
 " retreat",
@@ -2021,6 +2050,7 @@ true
 }
 },
 "10": {
+"agree": 0.633,
 "really": [
 " rapid",
 " quick",
@@ -2097,6 +2127,7 @@ true
 "after": " frog . Another group , the capitosauroids , included medium-",
 "depths": {
 "2": {
+"agree": 0.712,
 "really": [
 " eating",
 " ate",
@@ -2165,6 +2196,7 @@ true
 }
 },
 "4": {
+"agree": 0.79,
 "really": [
 " eating",
 " ate",
@@ -2233,6 +2265,7 @@ true
 }
 },
 "6": {
+"agree": 0.83,
 "really": [
 " eating",
 " eat",
@@ -2301,6 +2334,7 @@ true
 }
 },
 "8": {
+"agree": 0.734,
 "really": [
 " eating",
 " eat",
@@ -2369,6 +2403,7 @@ true
 }
 },
 "10": {
+"agree": 0.686,
 "really": [
 " eating",
 " ate",
@@ -2445,6 +2480,7 @@ true
 "after": " an announcement of Jack 's engagement to a cabaret girl known as \"",
 "depths": {
 "2": {
+"agree": 0.348,
 "really": [
 " employment",
 " alternative",
@@ -2513,6 +2549,7 @@ false
 }
 },
 "4": {
+"agree": 0.546,
 "really": [
 " guidance",
 " employment",
@@ -2581,6 +2618,7 @@ false
 }
 },
 "6": {
+"agree": 0.683,
 "really": [
 " refuge",
 " Counsel",
@@ -2649,6 +2687,7 @@ true
 }
 },
 "8": {
+"agree": 0.788,
 "really": [
 " Counsel",
 " advice",
@@ -2717,6 +2756,7 @@ true
 }
 },
 "10": {
+"agree": 0.642,
 "really": [
 " Counsel",
 " Return",
@@ -2793,6 +2833,7 @@ true
 "after": " of juveniles such as gills and small body size in what is known as",
 "depths": {
 "2": {
+"agree": 0.537,
 "really": [
 " matching",
 " asymm",
@@ -2861,6 +2902,7 @@ true
 }
 },
 "4": {
+"agree": 0.727,
 "really": [
 " asymm",
 " matching",
@@ -2929,6 +2971,7 @@ true
 }
 },
 "6": {
+"agree": 0.821,
 "really": [
 " contrast",
 " comparison",
@@ -2997,6 +3040,7 @@ false
 }
 },
 "8": {
+"agree": 0.823,
 "really": [
 " similar",
 " contrast",
@@ -3065,6 +3109,7 @@ true
 }
 },
 "10": {
+"agree": 0.654,
 "really": [
 " similar",
 " including",
@@ -3141,6 +3186,7 @@ true
 "after": " flaw as they complicated the protection of the midships magazine and exposed more of",
 "depths": {
 "2": {
+"agree": 0.405,
 "really": [
 "\u2014",
 " Bolton",
@@ -3209,6 +3255,7 @@ false
 }
 },
 "4": {
+"agree": 0.626,
 "really": [
 "\u2014",
 " \u2013",
@@ -3277,6 +3324,7 @@ true
 }
 },
 "6": {
+"agree": 0.765,
 "really": [
 " straightforward",
 "\u2014",
@@ -3345,6 +3393,7 @@ true
 }
 },
 "8": {
+"agree": 0.669,
 "really": [
 " explanation",
 " contrast",
@@ -3413,6 +3462,7 @@ true
 }
 },
 "10": {
+"agree": 0.655,
 "really": [
 " acquisition",
 " apparent",
@@ -3489,6 +3539,7 @@ true
 "after": " Kershaw a perfect game . He is the only pitcher in MLB history with",
 "depths": {
 "2": {
+"agree": 0.556,
 "really": [
 "\u2014",
 " Game",
@@ -3557,6 +3608,7 @@ true
 }
 },
 "4": {
+"agree": 0.636,
 "really": [
 " remainder",
 " Game",
@@ -3625,6 +3677,7 @@ false
 }
 },
 "6": {
+"agree": 0.724,
 "really": [
 " Game",
 " taxpayer",
@@ -3693,6 +3746,7 @@ true
 }
 },
 "8": {
+"agree": 0.726,
 "really": [
 " taxpayer",
 " taxpayers",
@@ -3761,6 +3815,7 @@ true
 }
 },
 "10": {
+"agree": 0.551,
 "really": [
 " York",
 " Dodgers",
@@ -3837,6 +3892,7 @@ true
 "after": " damage to crops , buildings , and infrastructure . Winds over 100 mph ( 161",
 "depths": {
 "2": {
+"agree": 0.274,
 "really": [
 " devastated",
 " survivors",
@@ -3905,6 +3961,7 @@ false
 }
 },
 "4": {
+"agree": 0.559,
 "really": [
 " residents",
 " vulnerable",
@@ -3973,6 +4030,7 @@ false
 }
 },
 "6": {
+"agree": 0.761,
 "really": [
 " particularly",
 " severe",
@@ -4041,6 +4099,7 @@ true
 }
 },
 "8": {
+"agree": 0.731,
 "really": [
 " severe",
 " particularly",
@@ -4109,6 +4168,7 @@ true
 }
 },
 "10": {
+"agree": 0.662,
 "really": [
 " severe",
 " impacts",
@@ -4185,6 +4245,7 @@ true
 "after": " life as a senator after Nero 's death and , by Tacitus '",
 "depths": {
 "2": {
+"agree": 0.517,
 "really": [
 " coalition",
 " candidate",
@@ -4253,6 +4314,7 @@ true
 }
 },
 "4": {
+"agree": 0.808,
 "really": [
 " coalition",
 " candidate",
@@ -4321,6 +4383,7 @@ true
 }
 },
 "6": {
+"agree": 0.851,
 "really": [
 " coalition",
 " Democratic",
@@ -4389,6 +4452,7 @@ true
 }
 },
 "8": {
+"agree": 0.778,
 "really": [
 " Democratic",
 " coalition",
@@ -4457,6 +4521,7 @@ true
 }
 },
 "10": {
+"agree": 0.646,
 "really": [
 " political",
 " party",
@@ -4533,6 +4598,7 @@ true
 "after": " a narrow column and slip to your doom . \" Butt was also \" dubious",
 "depths": {
 "2": {
+"agree": 0.566,
 "really": [
 " shot",
 "Shot",
@@ -4601,6 +4667,7 @@ true
 }
 },
 "4": {
+"agree": 0.727,
 "really": [
 "Shot",
 " shot",
@@ -4669,6 +4736,7 @@ true
 }
 },
 "6": {
+"agree": 0.785,
 "really": [
 " shoot",
 " shooting",
@@ -4737,6 +4805,7 @@ true
 }
 },
 "8": {
+"agree": 0.756,
 "really": [
 " shoot",
 " shooting",
@@ -4805,6 +4874,7 @@ true
 }
 },
 "10": {
+"agree": 0.63,
 "really": [
 " shoot",
 " shooting",
@@ -4881,6 +4951,7 @@ true
 "after": " size of naval guns made muzzle @-@ loading much more complicated . With",
 "depths": {
 "2": {
+"agree": 0.369,
 "really": [
 " modernization",
 " infrastructure",
@@ -4949,6 +5020,7 @@ false
 }
 },
 "4": {
+"agree": 0.723,
 "really": [
 " increasingly",
 " demand",
@@ -5017,6 +5089,7 @@ true
 }
 },
 "6": {
+"agree": 0.811,
 "really": [
 " demand",
 " increasingly",
@@ -5085,6 +5158,7 @@ true
 }
 },
 "8": {
+"agree": 0.804,
 "really": [
 " worldwide",
 " population",
@@ -5153,6 +5227,7 @@ true
 }
 },
 "10": {
+"agree": 0.426,
 "really": [
 " popularity",
 "arch",
@@ -5229,6 +5304,7 @@ false
 "after": " since Pedro Mart\u00ednez in the 2000 season . He was only the",
 "depths": {
 "2": {
+"agree": 0.125,
 "really": [
 " selected",
 " priorit",
@@ -5297,6 +5373,7 @@ false
 }
 },
 "4": {
+"agree": 0.487,
 "really": [
 " ranks",
 " ranked",
@@ -5365,6 +5442,7 @@ false
 }
 },
 "6": {
+"agree": 0.755,
 "really": [
 " selected",
 " Jae",
@@ -5433,6 +5511,7 @@ false
 }
 },
 "8": {
+"agree": 0.661,
 "really": [
 " overall",
 " ranked",
@@ -5501,6 +5580,7 @@ true
 }
 },
 "10": {
+"agree": 0.587,
 "really": [
 " overall",
 " ERA",
@@ -5577,6 +5657,7 @@ true
 "after": " before the formation landed when the Tetrarch broke loose of its shackles",
 "depths": {
 "2": {
+"agree": 0.642,
 "really": [
 " park",
 " clearing",
@@ -5645,6 +5726,7 @@ false
 }
 },
 "4": {
+"agree": 0.726,
 "really": [
 " deadline",
 " evacuation",
@@ -5713,6 +5795,7 @@ false
 }
 },
 "6": {
+"agree": 0.695,
 "really": [
 " Tokyo",
 " Operation",
@@ -5781,6 +5864,7 @@ false
 }
 },
 "8": {
+"agree": 0.744,
 "really": [
 " Zamb",
 " Philippine",
@@ -5849,6 +5933,7 @@ false
 }
 },
 "10": {
+"agree": 0.705,
 "really": [
 " Zamb",
 " June",
@@ -5925,6 +6010,7 @@ false
 "after": " limits , NY 93 briefly widens to four lanes as it enters a partial",
 "depths": {
 "2": {
+"agree": 0.693,
 "really": [
 " village",
 " villages",
@@ -5993,6 +6079,7 @@ true
 }
 },
 "4": {
+"agree": 0.714,
 "really": [
 " village",
 " villages",
@@ -6061,6 +6148,7 @@ true
 }
 },
 "6": {
+"agree": 0.791,
 "really": [
 " village",
 " villages",
@@ -6129,6 +6217,7 @@ false
 }
 },
 "8": {
+"agree": 0.728,
 "really": [
 " village",
 " villages",
@@ -6197,6 +6286,7 @@ false
 }
 },
 "10": {
+"agree": 0.678,
 "really": [
 " village",
 " villages",
@@ -6273,6 +6363,7 @@ true
 "after": " Garden . One Direction delivered a performance of \" Kiss You \" , in front",
 "depths": {
 "2": {
+"agree": 0.585,
 "really": [
 "\u2014",
 " 49",
@@ -6341,6 +6432,7 @@ true
 }
 },
 "4": {
+"agree": 0.69,
 "really": [
 " \u00a9",
 "\u2014",
@@ -6409,6 +6501,7 @@ false
 }
 },
 "6": {
+"agree": 0.653,
 "really": [
 " Video",
 " Movie",
@@ -6477,6 +6570,7 @@ false
 }
 },
 "8": {
+"agree": 0.74,
 "really": [
 " $",
 "JP",
@@ -6545,6 +6639,7 @@ false
 }
 },
 "10": {
+"agree": 0.675,
 "really": [
 " Square",
 " @",
@@ -6621,6 +6716,7 @@ true
 "after": " from the refrigerator , the camera pushes toward him , then stops facing a hallway",
 "depths": {
 "2": {
+"agree": 0.606,
 "really": [
 " beer",
 " drinking",
@@ -6689,6 +6785,7 @@ true
 }
 },
 "4": {
+"agree": 0.785,
 "really": [
 " beer",
 " drink",
@@ -6757,6 +6854,7 @@ true
 }
 },
 "6": {
+"agree": 0.807,
 "really": [
 " beer",
 " drink",
@@ -6825,6 +6923,7 @@ true
 }
 },
 "8": {
+"agree": 0.78,
 "really": [
 " beer",
 " drink",
@@ -6893,6 +6992,7 @@ true
 }
 },
 "10": {
+"agree": 0.743,
 "really": [
 " beer",
 " drink",
@@ -6969,6 +7069,7 @@ true
 "after": " the town from evil spirits . The temple survived World War II , and was",
 "depths": {
 "2": {
+"agree": 0.595,
 "really": [
 " criminals",
 " criminal",
@@ -7037,6 +7138,7 @@ false
 }
 },
 "4": {
+"agree": 0.656,
 "really": [
 " Muslims",
 " minority",
@@ -7105,6 +7207,7 @@ true
 }
 },
 "6": {
+"agree": 0.768,
 "really": [
 " Muslims",
 " criminals",
@@ -7173,6 +7276,7 @@ true
 }
 },
 "8": {
+"agree": 0.758,
 "really": [
 " expelled",
 " pur",
@@ -7241,6 +7345,7 @@ true
 }
 },
 "10": {
+"agree": 0.711,
 "really": [
 " expelled",
 " pur",
@@ -7317,6 +7422,7 @@ true
 "after": " types and the existence of hybrids between different genera has been used as an",
 "depths": {
 "2": {
+"agree": 0.658,
 "really": [
 " flower",
 " poll",
@@ -7385,6 +7491,7 @@ false
 }
 },
 "4": {
+"agree": 0.754,
 "really": [
 " flower",
 "flower",
@@ -7453,6 +7560,7 @@ true
 }
 },
 "6": {
+"agree": 0.778,
 "really": [
 " flower",
 "flower",
@@ -7521,6 +7629,7 @@ true
 }
 },
 "8": {
+"agree": 0.724,
 "really": [
 " flower",
 "flower",
@@ -7589,6 +7698,7 @@ true
 }
 },
 "10": {
+"agree": 0.632,
 "really": [
 " flower",
 " flowers",
@@ -7665,6 +7775,7 @@ false
 "after": " @-@ ups , though Crispin Boyer and Sushi X also",
 "depths": {
 "2": {
+"agree": 0.613,
 "really": [
 " Energy",
 " Power",
@@ -7733,6 +7844,7 @@ true
 }
 },
 "4": {
+"agree": 0.721,
 "really": [
 " Energy",
 " Power",
@@ -7801,6 +7913,7 @@ true
 }
 },
 "6": {
+"agree": 0.789,
 "really": [
 " Power",
 " powers",
@@ -7869,6 +7982,7 @@ true
 }
 },
 "8": {
+"agree": 0.733,
 "really": [
 " Power",
 " power",
@@ -7937,6 +8051,7 @@ true
 }
 },
 "10": {
+"agree": 0.592,
 "really": [
 " power",
 " Power",
@@ -8013,6 +8128,7 @@ true
 "after": " , but his operational headquarters were in a small chamber in a tunnel in the",
 "depths": {
 "2": {
+"agree": 0.618,
 "really": [
 " downstairs",
 " overnight",
@@ -8081,6 +8197,7 @@ true
 }
 },
 "4": {
+"agree": 0.705,
 "really": [
 " parked",
 " approximately",
@@ -8149,6 +8266,7 @@ true
 }
 },
 "6": {
+"agree": 0.766,
 "really": [
 " approximately",
 " grounds",
@@ -8217,6 +8335,7 @@ true
 }
 },
 "8": {
+"agree": 0.799,
 "really": [
 " approximately",
 " tennis",
@@ -8285,6 +8404,7 @@ false
 }
 },
 "10": {
+"agree": 0.693,
 "really": [
 " Raj",
 " Brock",
@@ -8361,6 +8481,7 @@ false
 "after": ", reminders, requests, love notes and motivational musings, all poignant pieces",
 "depths": {
 "2": {
+"agree": 0.239,
 "really": [
 " lists",
 " charts",
@@ -8429,6 +8550,7 @@ false
 }
 },
 "4": {
+"agree": 0.617,
 "really": [
 " lists",
 " databases",
@@ -8497,6 +8619,7 @@ true
 }
 },
 "6": {
+"agree": 0.805,
 "really": [
 " lists",
 " databases",
@@ -8565,6 +8688,7 @@ true
 }
 },
 "8": {
+"agree": 0.773,
 "really": [
 " lists",
 " databases",
@@ -8633,6 +8757,7 @@ false
 }
 },
 "10": {
+"agree": 0.657,
 "really": [
 " Google",
 " Napoleon",
@@ -8709,6 +8834,7 @@ false
 "after": " Baxter changed his mind. Her attorney, Teresa Mann, added, \"We",
 "depths": {
 "2": {
+"agree": 0.677,
 "really": [
 " Judge",
 " Durham",
@@ -8777,6 +8903,7 @@ false
 }
 },
 "4": {
+"agree": 0.682,
 "really": [
 " judge",
 " bench",
@@ -8845,6 +8972,7 @@ true
 }
 },
 "6": {
+"agree": 0.728,
 "really": [
 " judge",
 " bench",
@@ -8913,6 +9041,7 @@ true
 }
 },
 "8": {
+"agree": 0.668,
 "really": [
 " judge",
 " bench",
@@ -8981,6 +9110,7 @@ true
 }
 },
 "10": {
+"agree": 0.58,
 "really": [
 " judge",
 " Judge",
@@ -9057,6 +9187,7 @@ true
 "after": " is only partially true. We risk believing that responses to tragedy are simply a",
 "depths": {
 "2": {
+"agree": 0.1,
 "really": [
 ",\"",
 ".\"",
@@ -9125,6 +9256,7 @@ false
 }
 },
 "4": {
+"agree": 0.39,
 "really": [
 "\u2014",
 " \u2014",
@@ -9193,6 +9325,7 @@ true
 }
 },
 "6": {
+"agree": 0.562,
 "really": [
 "\u2014",
 " changed",
@@ -9261,6 +9394,7 @@ false
 }
 },
 "8": {
+"agree": 0.729,
 "really": [
 " kind",
 " maybe",
@@ -9329,6 +9463,7 @@ true
 }
 },
 "10": {
+"agree": 0.769,
 "really": [
 " kicks",
 " hasn",
@@ -9405,6 +9540,7 @@ true
 "after": " told Anderson Cooper, she'd told Michael the night before not to join in",
 "depths": {
 "2": {
+"agree": 0.595,
 "really": [
 " Graham",
 " his",
@@ -9473,6 +9609,7 @@ true
 }
 },
 "4": {
+"agree": 0.623,
 "really": [
 " Graham",
 "Graham",
@@ -9541,6 +9678,7 @@ true
 }
 },
 "6": {
+"agree": 0.719,
 "really": [
 " Graham",
 "Graham",
@@ -9609,6 +9747,7 @@ true
 }
 },
 "8": {
+"agree": 0.72,
 "really": [
 " Graham",
 "Graham",
@@ -9677,6 +9816,7 @@ true
 }
 },
 "10": {
+"agree": 0.608,
 "really": [
 " Graham",
 "Graham",
@@ -9753,6 +9893,7 @@ true
 "after": ". The two became friends by high school, then dated in college. When",
 "depths": {
 "2": {
+"agree": 0.614,
 "really": [
 " Sony",
 " Digital",
@@ -9821,6 +9962,7 @@ true
 }
 },
 "4": {
+"agree": 0.667,
 "really": [
 " HBO",
 " Netflix",
@@ -9889,6 +10031,7 @@ false
 }
 },
 "6": {
+"agree": 0.789,
 "really": [
 " Digital",
 " Marvel",
@@ -9957,6 +10100,7 @@ true
 }
 },
 "8": {
+"agree": 0.793,
 "really": [
 " Berlin",
 " Russia",
@@ -10025,6 +10169,7 @@ true
 }
 },
 "10": {
+"agree": 0.647,
 "really": [
 " --",
 " commissioned",
@@ -10101,6 +10246,7 @@ true
 "after": " trip, I saw the ghostly remains of entire islands virtually swallowed up by",
 "depths": {
 "2": {
+"agree": 0.47,
 "really": [
 " excav",
 " shortly",
@@ -10169,6 +10315,7 @@ false
 }
 },
 "4": {
+"agree": 0.51,
 "really": [
 " housed",
 " excav",
@@ -10237,6 +10384,7 @@ true
 }
 },
 "6": {
+"agree": 0.593,
 "really": [
 " debris",
 " smoke",
@@ -10305,6 +10453,7 @@ false
 }
 },
 "8": {
+"agree": 0.44,
 "really": [
 " impacts",
 " aircraft",
@@ -10373,6 +10522,7 @@ false
 }
 },
 "10": {
+"agree": 0.489,
 "really": [
 " drought",
 " \u2014",
@@ -10449,6 +10599,7 @@ true
 "after": " love. Arwa Damon and Gul Tuysuz reported from Nepal, while",
 "depths": {
 "2": {
+"agree": 0.114,
 "really": [
 " today",
 " Thursday",
@@ -10517,6 +10668,7 @@ false
 }
 },
 "4": {
+"agree": 0.368,
 "really": [
 " legally",
 " regret",
@@ -10585,6 +10737,7 @@ false
 }
 },
 "6": {
+"agree": 0.696,
 "really": [
 " adm",
 " accused",
@@ -10653,6 +10806,7 @@ false
 }
 },
 "8": {
+"agree": 0.701,
 "really": [
 "aid",
 "div",
@@ -10721,6 +10875,7 @@ true
 }
 },
 "10": {
+"agree": 0.502,
 "really": [
 " lost",
 " loved",
@@ -10797,6 +10952,7 @@ false
 "after": " somebody's score why not give them a 90 or a 95,\" Wood said",
 "depths": {
 "2": {
+"agree": 0.532,
 "really": [
 " legacy",
 " path",
@@ -10865,6 +11021,7 @@ false
 }
 },
 "4": {
+"agree": 0.679,
 "really": [
 " legacy",
 " path",
@@ -10933,6 +11090,7 @@ true
 }
 },
 "6": {
+"agree": 0.796,
 "really": [
 " legacy",
 " coal",
@@ -11001,6 +11159,7 @@ true
 }
 },
 "8": {
+"agree": 0.82,
 "really": [
 " coal",
 " legacy",
@@ -11069,6 +11228,7 @@ true
 }
 },
 "10": {
+"agree": 0.697,
 "really": [
 " coal",
 " steel",
@@ -11145,6 +11305,7 @@ true
 "after": " of Red Sunday, then-Turkish Prime Minister (now-President) Recep",
 "depths": {
 "2": {
+"agree": 0.605,
 "really": [
 " Rosen",
 " Robinson",
@@ -11213,6 +11374,7 @@ true
 }
 },
 "4": {
+"agree": 0.637,
 "really": [
 " Radio",
 " ABC",
@@ -11281,6 +11443,7 @@ false
 }
 },
 "6": {
+"agree": 0.724,
 "really": [
 " Radio",
 " organizations",
@@ -11349,6 +11512,7 @@ true
 }
 },
 "8": {
+"agree": 0.754,
 "really": [
 " soldiers",
 " Soviet",
@@ -11417,6 +11581,7 @@ false
 }
 },
 "10": {
+"agree": 0.589,
 "really": [
 " anniversary",
 " celebration",
@@ -11493,6 +11658,7 @@ true
 "after": " -- buried under thousands of bags of sugar. Panama seized the cargo and held",
 "depths": {
 "2": {
+"agree": 0.622,
 "really": [
 " nearby",
 " scaff",
@@ -11561,6 +11727,7 @@ false
 }
 },
 "4": {
+"agree": 0.797,
 "really": [
 " Thursday",
 " Monday",
@@ -11629,6 +11796,7 @@ true
 }
 },
 "6": {
+"agree": 0.822,
 "really": [
 " exploded",
 " explosive",
@@ -11697,6 +11865,7 @@ true
 }
 },
 "8": {
+"agree": 0.787,
 "really": [
 " explosive",
 " exploded",
@@ -11765,6 +11934,7 @@ true
 }
 },
 "10": {
+"agree": 0.75,
 "really": [
 " explosive",
 " bomb",
@@ -11841,6 +12011,7 @@ true
 "after": " of the federal government can fast track a revolution at a faster pace than we",
 "depths": {
 "2": {
+"agree": 0.695,
 "really": [
 " conservative",
 " evangelical",
@@ -11909,6 +12080,7 @@ true
 }
 },
 "4": {
+"agree": 0.755,
 "really": [
 " Democrats",
 " voters",
@@ -11977,6 +12149,7 @@ true
 }
 },
 "6": {
+"agree": 0.831,
 "really": [
 " candidates",
 " sustain",
@@ -12045,6 +12218,7 @@ true
 }
 },
 "8": {
+"agree": 0.751,
 "really": [
 " support",
 " Wales",
@@ -12113,6 +12287,7 @@ true
 }
 },
 "10": {
+"agree": 0.628,
 "really": [
 " for",
 "ickers",
@@ -12189,6 +12364,7 @@ true
 "after": ".\n(CNN)While the fight against ISIS in Syria and Iraq holds",
 "depths": {
 "2": {
+"agree": 0.499,
 "really": [
 " matches",
 " Match",
@@ -12257,6 +12433,7 @@ false
 }
 },
 "4": {
+"agree": 0.638,
 "really": [
 " matches",
 " Match",
@@ -12325,6 +12502,7 @@ true
 }
 },
 "6": {
+"agree": 0.746,
 "really": [
 " matches",
 " Match",
@@ -12393,6 +12571,7 @@ false
 }
 },
 "8": {
+"agree": 0.761,
 "really": [
 " matches",
 " match",
@@ -12461,6 +12640,7 @@ false
 }
 },
 "10": {
+"agree": 0.742,
 "really": [
 " matches",
 " match",
@@ -12537,6 +12717,7 @@ true
 "after": ". The meat and veggies splatter everywhere. Mom hears the noise and comes",
 "depths": {
 "2": {
+"agree": 0.459,
 "really": [
 " floor",
 " carpet",
@@ -12605,6 +12786,7 @@ false
 }
 },
 "4": {
+"agree": 0.708,
 "really": [
 " floor",
 " downstairs",
@@ -12673,6 +12855,7 @@ true
 }
 },
 "6": {
+"agree": 0.679,
 "really": [
 " floor",
 " carpet",
@@ -12741,6 +12924,7 @@ true
 }
 },
 "8": {
+"agree": 0.728,
 "really": [
 " floor",
 " carpet",
@@ -12809,6 +12993,7 @@ true
 }
 },
 "10": {
+"agree": 0.618,
 "really": [
 " floor",
 " carpet",
@@ -12885,6 +13070,7 @@ true
 "after": " how to fix his motor and he was so happy! He thanked the lady",
 "depths": {
 "2": {
+"agree": 0.664,
 "really": [
 " Stanley",
 "Stan",
@@ -12953,6 +13139,7 @@ false
 }
 },
 "4": {
+"agree": 0.672,
 "really": [
 " Stanley",
 "Stan",
@@ -13021,6 +13208,7 @@ true
 }
 },
 "6": {
+"agree": 0.703,
 "really": [
 " Stanley",
 "Stan",
@@ -13089,6 +13277,7 @@ true
 }
 },
 "8": {
+"agree": 0.692,
 "really": [
 " Stanley",
 "Stan",
@@ -13157,6 +13346,7 @@ true
 }
 },
 "10": {
+"agree": 0.584,
 "really": [
 " Stanley",
 "Stan",
@@ -13233,6 +13423,7 @@ true
 "after": " was Emily.\nEmily was playing with her blocks. She had lots of",
 "depths": {
 "2": {
+"agree": 0.411,
 "really": [
 " Kar",
 " Rain",
@@ -13301,6 +13492,7 @@ false
 }
 },
 "4": {
+"agree": 0.574,
 "really": [
 " Environmental",
 " UTC",
@@ -13369,6 +13561,7 @@ true
 }
 },
 "6": {
+"agree": 0.722,
 "really": [
 " Tag",
 " Environmental",
@@ -13437,6 +13630,7 @@ false
 }
 },
 "8": {
+"agree": 0.802,
 "really": [
 " name",
 " names",
@@ -13505,6 +13699,7 @@ true
 }
 },
 "10": {
+"agree": 0.575,
 "really": [
 " name",
 " names",
@@ -13581,6 +13776,7 @@ true
 "after": " the turkey and it made their mouths water. They asked Mom, \"Is",
 "depths": {
 "2": {
+"agree": 0.518,
 "really": [
 " smelled",
 " perfume",
@@ -13649,6 +13845,7 @@ true
 }
 },
 "4": {
+"agree": 0.668,
 "really": [
 " perfume",
 " smelled",
@@ -13717,6 +13914,7 @@ true
 }
 },
 "6": {
+"agree": 0.819,
 "really": [
 " perfume",
 " smelled",
@@ -13785,6 +13983,7 @@ true
 }
 },
 "8": {
+"agree": 0.831,
 "really": [
 " smelled",
 " perfume",
@@ -13853,6 +14052,7 @@ true
 }
 },
 "10": {
+"agree": 0.753,
 "really": [
 " perfume",
 " smell",
@@ -13929,6 +14129,7 @@ true
 "after": " with his family. One day, Max's friend, a cat named Lily",
 "depths": {
 "2": {
+"agree": 0.545,
 "really": [
 " yard",
 " neighbors",
@@ -13997,6 +14198,7 @@ true
 }
 },
 "4": {
+"agree": 0.661,
 "really": [
 " yard",
 " lawn",
@@ -14065,6 +14267,7 @@ true
 }
 },
 "6": {
+"agree": 0.808,
 "really": [
 " yard",
 " lawn",
@@ -14133,6 +14336,7 @@ true
 }
 },
 "8": {
+"agree": 0.763,
 "really": [
 " yard",
 "yard",
@@ -14201,6 +14405,7 @@ true
 }
 },
 "10": {
+"agree": 0.659,
 "really": [
 " yard",
 "yard",
@@ -14277,6 +14482,7 @@ true
 "after": " in a deep hole. The rabbit wanted to help the fox, but they",
 "depths": {
 "2": {
+"agree": 0.576,
 "really": [
 " Underground",
 " Circuit",
@@ -14345,6 +14551,7 @@ false
 }
 },
 "4": {
+"agree": 0.658,
 "really": [
 " debris",
 " ceiling",
@@ -14413,6 +14620,7 @@ true
 }
 },
 "6": {
+"agree": 0.787,
 "really": [
 " plastic",
 " rubber",
@@ -14481,6 +14689,7 @@ true
 }
 },
 "8": {
+"agree": 0.823,
 "really": [
 " stuck",
 " rubber",
@@ -14549,6 +14758,7 @@ true
 }
 },
 "10": {
+"agree": 0.695,
 "really": [
 " stuck",
 " stick",
@@ -14625,6 +14835,7 @@ true
 "after": " cool and refreshing on his skin. He was so proud that he had done",
 "depths": {
 "2": {
+"agree": 0.376,
 "really": [
 "\u2014",
 "\u2013",
@@ -14693,6 +14904,7 @@ true
 }
 },
 "4": {
+"agree": 0.702,
 "really": [
 " against",
 " physically",
@@ -14761,6 +14973,7 @@ true
 }
 },
 "6": {
+"agree": 0.742,
 "really": [
 "igh",
 "ega",
@@ -14829,6 +15042,7 @@ true
 }
 },
 "8": {
+"agree": 0.762,
 "really": [
 "icky",
 "ough",
@@ -14897,6 +15111,7 @@ true
 }
 },
 "10": {
+"agree": 0.692,
 "really": [
 "),\"",
 "icky",
@@ -14973,6 +15188,7 @@ true
 "after": " would love her again.\nBen and Lily were playing with their cars on",
 "depths": {
 "2": {
+"agree": 0.51,
 "really": [
 "\u2014",
 " OK",
@@ -15041,6 +15257,7 @@ false
 }
 },
 "4": {
+"agree": 0.623,
 "really": [
 "\u2014",
 " CPR",
@@ -15109,6 +15326,7 @@ false
 }
 },
 "6": {
+"agree": 0.716,
 "really": [
 " solve",
 " effectively",
@@ -15177,6 +15395,7 @@ true
 }
 },
 "8": {
+"agree": 0.696,
 "really": [
 " Prince",
 " Aunt",
@@ -15245,6 +15464,7 @@ false
 }
 },
 "10": {
+"agree": 0.561,
 "really": [
 " aunt",
 " Aunt",
@@ -15321,6 +15541,7 @@ true
 "after": ". Can I bathe again tomorrow?\"\n\nHer mom smiles and hugs",
 "depths": {
 "2": {
+"agree": 0.522,
 "really": [
 " FedEx",
 " Instagram",
@@ -15389,6 +15610,7 @@ false
 }
 },
 "4": {
+"agree": 0.6,
 "really": [
 "\u2014",
 "--",
@@ -15457,6 +15679,7 @@ false
 }
 },
 "6": {
+"agree": 0.715,
 "really": [
 " coat",
 " wash",
@@ -15525,6 +15748,7 @@ false
 }
 },
 "8": {
+"agree": 0.706,
 "really": [
 " Pack",
 "vi",
@@ -15593,6 +15817,7 @@ true
 }
 },
 "10": {
+"agree": 0.529,
 "really": [
 " warm",
 " weather",
@@ -15669,6 +15894,7 @@ false
 "after": " lived happily ever after.\nOnce upon a time, there was a very",
 "depths": {
 "2": {
+"agree": 0.289,
 "really": [
 " Typhoon",
 " disabled",
@@ -15737,6 +15963,7 @@ true
 }
 },
 "4": {
+"agree": 0.549,
 "really": [
 "\u2014",
 " \u2014",
@@ -15805,6 +16032,7 @@ false
 }
 },
 "6": {
+"agree": 0.673,
 "really": [
 " PTSD",
 " disabled",
@@ -15873,6 +16101,7 @@ false
 }
 },
 "8": {
+"agree": 0.729,
 "really": [
 " both",
 " PTSD",
@@ -15941,6 +16170,7 @@ true
 }
 },
 "10": {
+"agree": 0.765,
 "really": [
 " loved",
 " moved",
@@ -16017,6 +16247,7 @@ true
 "after": " door?\" Sally reached her hand out to open it, but it was shut",
 "depths": {
 "2": {
+"agree": 0.316,
 "really": [
 " floating",
 " excav",
@@ -16085,6 +16316,7 @@ false
 }
 },
 "4": {
+"agree": 0.47,
 "really": [
 "\u2026",
 " floating",
@@ -16153,6 +16385,7 @@ true
 }
 },
 "6": {
+"agree": 0.505,
 "really": [
 " completely",
 " tightly",
@@ -16221,6 +16454,7 @@ false
 }
 },
 "8": {
+"agree": 0.654,
 "really": [
 " shocking",
 " surveillance",
@@ -16289,6 +16523,7 @@ false
 }
 },
 "10": {
+"agree": 0.605,
 "really": [
 "?\"",
 " door",
@@ -16365,6 +16600,7 @@ true
 "after": " teeth. Red was scared, but she tried to resist the urge to run",
 "depths": {
 "2": {
+"agree": 0.445,
 "really": [
 " executions",
 " executing",
@@ -16433,6 +16669,7 @@ false
 }
 },
 "4": {
+"agree": 0.666,
 "really": [
 "\u2014",
 " \u2014",
@@ -16501,6 +16738,7 @@ true
 }
 },
 "6": {
+"agree": 0.804,
 "really": [
 " Hunt",
 " Thompson",
@@ -16569,6 +16807,7 @@ true
 }
 },
 "8": {
+"agree": 0.775,
 "really": [
 " sharp",
 " Stanley",
@@ -16637,6 +16876,7 @@ true
 }
 },
 "10": {
+"agree": 0.59,
 "really": [
 " sharp",
 " stabbing",
@@ -16713,6 +16953,7 @@ true
 "after": " see how much progress I make with studying over the next couple of days.",
 "depths": {
 "2": {
+"agree": 0.231,
 "really": [
 " carefully",
 " tomorrow",
@@ -16781,6 +17022,7 @@ false
 }
 },
 "4": {
+"agree": 0.513,
 "really": [
 " frightened",
 " trembling",
@@ -16849,6 +17091,7 @@ true
 }
 },
 "6": {
+"agree": 0.673,
 "really": [
 " must",
 " considerable",
@@ -16917,6 +17160,7 @@ true
 }
 },
 "8": {
+"agree": 0.676,
 "really": [
 " must",
 " Shall",
@@ -16985,6 +17229,7 @@ true
 }
 },
 "10": {
+"agree": 0.45,
 "really": [
 " because",
 " first",
@@ -17061,6 +17306,7 @@ true
 "after": ".\nLaura: Which is?\nPaul: Close to the Mac.",
 "depths": {
 "2": {
+"agree": 0.007,
 "really": [
 " Astron",
 " Building",
@@ -17129,6 +17375,7 @@ true
 }
 },
 "4": {
+"agree": 0.312,
 "really": [
 " there",
 " glowing",
@@ -17197,6 +17444,7 @@ false
 }
 },
 "6": {
+"agree": 0.474,
 "really": [
 " glowing",
 " there",
@@ -17265,6 +17513,7 @@ false
 }
 },
 "8": {
+"agree": 0.528,
 "really": [
 " there",
 "There",
@@ -17333,6 +17582,7 @@ false
 }
 },
 "10": {
+"agree": 0.359,
 "really": [
 " phased",
 "lessly",
@@ -17409,6 +17659,7 @@ false
 "after": " you should know\nNicole: Well... I'm a little speechless",
 "depths": {
 "2": {
+"agree": 0.14,
 "really": [
 " featured",
 " sounded",
@@ -17477,6 +17728,7 @@ false
 }
 },
 "4": {
+"agree": 0.311,
 "really": [
 " sounded",
 " suggested",
@@ -17545,6 +17797,7 @@ true
 }
 },
 "6": {
+"agree": 0.625,
 "really": [
 " sounded",
 " neat",
@@ -17613,6 +17866,7 @@ true
 }
 },
 "8": {
+"agree": 0.639,
 "really": [
 "was",
 " fitting",
@@ -17681,6 +17935,7 @@ false
 }
 },
 "10": {
+"agree": 0.563,
 "really": [
 " was",
 " Cru",
@@ -17757,6 +18012,7 @@ true
 "after": " he? \nGuido: So you don't speak to him in",
 "depths": {
 "2": {
+"agree": 0.446,
 "really": [
 " consider",
 " commit",
@@ -17825,6 +18081,7 @@ false
 }
 },
 "4": {
+"agree": 0.588,
 "really": [
 " otherwise",
 " even",
@@ -17893,6 +18150,7 @@ false
 }
 },
 "6": {
+"agree": 0.602,
 "really": [
 " unless",
 " if",
@@ -17961,6 +18219,7 @@ true
 }
 },
 "8": {
+"agree": 0.652,
 "really": [
 " want",
 " would",
@@ -18029,6 +18288,7 @@ true
 }
 },
 "10": {
+"agree": 0.602,
 "really": [
 "?\"",
 "!\"",
@@ -18105,6 +18365,7 @@ true
 "after": " be leaving in an hour \nOlivia: oh no take your",
 "depths": {
 "2": {
+"agree": 0.315,
 "really": [
 " if",
 " unless",
@@ -18173,6 +18434,7 @@ false
 }
 },
 "4": {
+"agree": 0.482,
 "really": [
 " if",
 " would",
@@ -18241,6 +18503,7 @@ false
 }
 },
 "6": {
+"agree": 0.684,
 "really": [
 " if",
 " would",
@@ -18309,6 +18572,7 @@ false
 }
 },
 "8": {
+"agree": 0.656,
 "really": [
 " if",
 " would",
@@ -18377,6 +18641,7 @@ true
 }
 },
 "10": {
+"agree": 0.509,
 "really": [
 " would",
 " if",
@@ -18453,6 +18718,7 @@ false
 "after": " eyes, behaviour\nRobyn: you want to say I took drugs?",
 "depths": {
 "2": {
+"agree": 0.107,
 "really": [
 "elly",
 "Jud",
@@ -18521,6 +18787,7 @@ false
 }
 },
 "4": {
+"agree": 0.317,
 "really": [
 " Your",
 "Your",
@@ -18589,6 +18856,7 @@ true
 }
 },
 "6": {
+"agree": 0.485,
 "really": [
 " Your",
 "Your",
@@ -18657,6 +18925,7 @@ false
 }
 },
 "8": {
+"agree": 0.612,
 "really": [
 " Your",
 "Your",
@@ -18725,6 +18994,7 @@ false
 }
 },
 "10": {
+"agree": 0.595,
 "really": [
 " my",
 "\".",
@@ -18801,6 +19071,7 @@ false
 "after": " a child without being pregnant. Yes! And she's suffering\nBren",
 "depths": {
 "2": {
+"agree": 0.351,
 "really": [
 " Thanksgiving",
 "\u2014",
@@ -18869,6 +19140,7 @@ false
 }
 },
 "4": {
+"agree": 0.459,
 "really": [
 "\u2014",
 " [",
@@ -18937,6 +19209,7 @@ false
 }
 },
 "6": {
+"agree": 0.615,
 "really": [
 " IV",
 " abortion",
@@ -19005,6 +19278,7 @@ false
 }
 },
 "8": {
+"agree": 0.647,
 "really": [
 " abortion",
 " twins",
@@ -19073,6 +19347,7 @@ true
 }
 },
 "10": {
+"agree": 0.585,
 "really": [
 " babies",
 " twins",
@@ -19149,6 +19424,7 @@ true
 "after": " u!\nJohn: That's not a problem. The game doesn't",
 "depths": {
 "2": {
+"agree": 0.487,
 "really": [
 " destruction",
 " destroying",
@@ -19217,6 +19493,7 @@ true
 }
 },
 "4": {
+"agree": 0.656,
 "really": [
 " destruction",
 " destroying",
@@ -19285,6 +19562,7 @@ true
 }
 },
 "6": {
+"agree": 0.802,
 "really": [
 " destruction",
 " destroy",
@@ -19353,6 +19631,7 @@ true
 }
 },
 "8": {
+"agree": 0.805,
 "really": [
 " destroy",
 " destruction",
@@ -19421,6 +19700,7 @@ true
 }
 },
 "10": {
+"agree": 0.654,
 "really": [
 " destroy",
 " destroyed",
@@ -19497,6 +19777,7 @@ true
 "after": "?\nBart: That's what I plan on doing unless I keep",
 "depths": {
 "2": {
+"agree": 0.504,
 "really": [
 " 2019",
 " 2021",
@@ -19565,6 +19846,7 @@ false
 }
 },
 "4": {
+"agree": 0.616,
 "really": [
 " 2019",
 " 2021",
@@ -19633,6 +19915,7 @@ true
 }
 },
 "6": {
+"agree": 0.754,
 "really": [
 " 2019",
 " 2021",
@@ -19701,6 +19984,7 @@ true
 }
 },
 "8": {
+"agree": 0.748,
 "really": [
 " 2021",
 " 2019",
@@ -19769,6 +20053,7 @@ true
 }
 },
 "10": {
+"agree": 0.631,
 "really": [
 " 2014",
 " 2015",
@@ -19845,6 +20130,7 @@ true
 "after": " to feel at home there.\nErin: That's too bad.",
 "depths": {
 "2": {
+"agree": 0.663,
 "really": [
 " panic",
 " lately",
@@ -19913,6 +20199,7 @@ true
 }
 },
 "4": {
+"agree": 0.591,
 "really": [
 " Halloween",
 " Junior",
@@ -19981,6 +20268,7 @@ false
 }
 },
 "6": {
+"agree": 0.731,
 "really": [
 " Astron",
 " Soon",
@@ -20049,6 +20337,7 @@ false
 }
 },
 "8": {
+"agree": 0.774,
 "really": [
 " starting",
 " early",
@@ -20117,6 +20406,7 @@ true
 }
 },
 "10": {
+"agree": 0.502,
 "really": [
 " starting",
 " start",
@@ -20193,6 +20483,7 @@ true
 "after": " Peter. What have you been doing off late?\nPeter: Bit busy",
 "depths": {
 "2": {
+"agree": 0.265,
 "really": [
 "Welcome",
 "Hi",
@@ -20261,6 +20552,7 @@ false
 }
 },
 "4": {
+"agree": 0.586,
 "really": [
 "Hello",
 " Hello",
@@ -20329,6 +20621,7 @@ true
 }
 },
 "6": {
+"agree": 0.774,
 "really": [
 " Hello",
 "Hello",
@@ -20397,6 +20690,7 @@ true
 }
 },
 "8": {
+"agree": 0.763,
 "really": [
 " Hello",
 "Hello",
@@ -20465,6 +20759,7 @@ true
 }
 },
 "10": {
+"agree": 0.617,
 "really": [
 " Hello",
 " hello",
@@ -20541,6 +20836,7 @@ true
 "after": " is coming over the day after tomorrow\nJason: Yay! How long",
 "depths": {
 "2": {
+"agree": 0.314,
 "really": [
 " himself",
 " Jewish",
@@ -20609,6 +20905,7 @@ false
 }
 },
 "4": {
+"agree": 0.55,
 "really": [
 " recently",
 " invited",
@@ -20677,6 +20974,7 @@ false
 }
 },
 "6": {
+"agree": 0.767,
 "really": [
 " friend",
 " invited",
@@ -20745,6 +21043,7 @@ false
 }
 },
 "8": {
+"agree": 0.798,
 "really": [
 " friend",
 " friends",
@@ -20813,6 +21112,7 @@ true
 }
 },
 "10": {
+"agree": 0.733,
 "really": [
 " friend",
 " friends",
