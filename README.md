@@ -58,7 +58,7 @@ Right words out of ten for the *later* words, average of seven kinds of text. Th
 | Removal lens | 38% | 40% | 52% | 59% | 69% |
 | Lead over the J-lens on unseen kinds, in points | +19 (17 to 21) | +9 (7 to 11) | +9 (7 to 11) | +6 (4 to 9) | +7 (4 to 9) |
 
-**The very next word.** The J-lens gets 17% right at the first depth and 92% to 98% at the last. A removal lens aimed at the next word gets 65% to 75% and 99% to 100%.
+**The very next word.** The J-lens gets 17% right at the first depth and 92% to 98% at the last. A removal lens aimed at the next word gets 65% to 75% at the first depth and 99% to 100% at the last.
 
 **Another position, and the next 90 words.** With the slot at word 33 of 128, the removal lens leads by 0 to 34 points.
 
