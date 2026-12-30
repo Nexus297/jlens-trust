@@ -21,8 +21,9 @@ for folder in sys.argv[2:]:
 
     model = {"id": key, "name": TITLE.get(key, key), "blocks": blocks}
     model["later"] = {"Removal lens": [average(b, "later", "removal: later") for b in blocks],
-                      "J-lens": [average(b, "later", "J-lens") for b in blocks],
-                      "Logit lens": [average(b, "later", "logit lens") for b in blocks]}
+                      "J-lens": [average(b, "later", "J-lens") for b in blocks]}
+    plain = json.load(open(f"{folder}/ordinary_words.json"))["blocks"]
+    model["later"]["No lens"] = [percent(plain[str(b)]["all words"]["the word itself"]) for b in blocks]
     model["nextWord"] = [average(b, "now", "J-lens") for b in blocks]
     trust = json.load(open(f"{folder}/trust.json"))["blocks"]
     model["agreement"] = [[percent(v) for v in trust[str(b)]["agreement"]["thirds"]] for b in blocks]

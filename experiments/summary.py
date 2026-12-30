@@ -67,6 +67,12 @@ for folder in sys.argv[1:]:
         for b, row in specific["blocks"].items():
             print(f"  after block {int(b):2d}: " + " | ".join(f"{n}: " + " / ".join(f"{v:.0%}" for v in r.values()) for n, r in row.items()))
 
+    ordinary = load(folder, "ordinary_words")
+    if ordinary:
+        print("\nWith ordinary words only, and a guess without any lens (\"the word itself\")")
+        for b, row in ordinary["blocks"].items():
+            print(f"  after block {int(b):2d}: " + " | ".join(f"{label}: " + "  ".join(f"{n} {v:.0%}" for n, v in r.items()) for label, r in row.items()))
+
     changes = load(folder, "other_changes")
     if changes:
         print("\nOther ways to change the state: right words")

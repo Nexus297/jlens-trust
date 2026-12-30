@@ -1,6 +1,9 @@
-"""Step 10. Is the removal lens only better at commas and other small signs?
-The same test with a shorter word list: whole words of four or more letters, without the 100 most common ones
-("that", "with", "they" ...). Both the ten named words and the 5% most pushed up come from this list only.
+"""Step 10. Two simple explanations to rule out.
+1. Is the removal lens only better at commas and other small signs? The same test with a shorter word list:
+   whole words of four or more letters, without the 100 most common ones ("that", "with", "they" ...).
+   Both the ten named words and the 5% most pushed up come from this list only.
+2. Does a lens say more than the word you can already see? "The word itself" is a guess without any lens:
+   it names the ten words most similar to the word in the slot.
 Usage: python experiments/10_ordinary_words.py MODEL FOLDER STEM KINDS LENSFILE OUT [half]"""
 import json, os, sys
 import torch
@@ -44,12 +47,15 @@ for k in ("slope: later", "removal: later"):
     if k in saved["tables"]:
         lenses[k] = ({b: saved["tables"][k][b].float().to(device) for b in blocks}, False)
 
-score = {b: {label: {k: [] for k in lenses} for label in lists} for b in blocks}
+score = {b: {label: {k: [] for k in ["the word itself", *lenses]} for label in lists} for b in blocks}
 for kind in TEST:
-    T = removals(model, pieces(model.tok, TEST[kind], LENGTH, 200, seed=71), SLOT, AFTER, blocks, blank, BATCH)
+    texts = pieces(model.tok, TEST[kind], LENGTH, 200, seed=71)
+    T = removals(model, texts, SLOT, AFTER, blocks, blank, BATCH)
     for b in blocks:
+        guesses = {"the word itself": model.word_rows[texts[:, SLOT].to(device)].float()}
         for k, (table, before_norm) in lenses.items():
-            guess = read(model, table[b], T[b]["state"], blank[b], before_norm)
+            guesses[k] = read(model, table[b], T[b]["state"], blank[b], before_norm)
+        for k, guess in guesses.items():
             for label, rows in lists.items():
                 score[b][label][k].append(hits(guess @ rows.T, T[b]["later"].float() @ rows.T).cpu())
 

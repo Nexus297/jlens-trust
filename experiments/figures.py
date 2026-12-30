@@ -45,7 +45,7 @@ def line(ax, values, color, name, end=True):
 
 def save(fig, name):
     fig.tight_layout()
-    fig.savefig(f"figures/{name}.png", dpi=180)
+    fig.savefig(f"figures/{name}.png", dpi=180, bbox_inches="tight")
     plt.close(fig)
 
 
@@ -57,12 +57,14 @@ for ax, folder in zip(axes, folders):
     for lens, color, name in (("logit lens", LOGIT, "Logit lens"), ("J-lens", JLENS, "J-lens"), ("removal: later", OURS, "Removal lens (ours)")):
         share = [100 * sum(scores[k, b, "later", lens][1].float().mean().item() for k in KINDS) / len(KINDS) for b in blocks]
         line(ax, share, color, name, end=lens != "logit lens")
-    ax.axhline(5, color=SOFT, lw=1.5, ls=(0, (6, 4)))
+    plain = load(folder, "ordinary_words")
+    ax.plot(range(len(blocks)), [100 * plain[str(b)]["all words"]["the word itself"] for b in blocks], color=SOFT, lw=2, ls=(0, (2, 2)), label="No lens: the word itself")
+    ax.axhline(5, color=SOFT, lw=1, ls=(0, (6, 4)))
     ax.set_xlim(-0.3, len(blocks) - 0.35)
     finish(ax, folder, blocks)
 axes[0].annotate("chance 5%", (-0.25, 7), fontsize=8.5, color=SOFT)
 axes[0].set_ylabel("right words out of ten named (%)")
-axes[0].legend(frameon=False, loc="upper left", fontsize=9)
+fig.legend(*axes[0].get_legend_handles_labels(), frameon=False, loc="lower center", ncols=4, fontsize=9.5, bbox_to_anchor=(0.5, -0.045))
 save(fig, "right_words")
 
 # 2. Does it hold for other ways of changing the state? One strip per way.

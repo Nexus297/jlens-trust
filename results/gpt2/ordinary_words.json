@@ -4,11 +4,13 @@
  "blocks": {
   "2": {
    "all words": {
+    "the word itself": 0.2864999771118164,
     "J-lens": 0.298214316368103,
     "slope: later": 0.30057141184806824,
     "removal: later": 0.4714999794960022
    },
    "ordinary words": {
+    "the word itself": 0.19949999451637268,
     "J-lens": 0.2736428380012512,
     "slope: later": 0.26342856884002686,
     "removal: later": 0.40714284777641296
@@ -16,11 +18,13 @@
   },
   "4": {
    "all words": {
+    "the word itself": 0.37207144498825073,
     "J-lens": 0.40535715222358704,
     "slope: later": 0.4067142605781555,
     "removal: later": 0.5503571629524231
    },
    "ordinary words": {
+    "the word itself": 0.2501428723335266,
     "J-lens": 0.38121429085731506,
     "slope: later": 0.3675714433193207,
     "removal: later": 0.4821428656578064
@@ -28,11 +32,13 @@
   },
   "6": {
    "all words": {
+    "the word itself": 0.4252856969833374,
     "J-lens": 0.5291427969932556,
     "slope: later": 0.5313571095466614,
     "removal: later": 0.6233571767807007
    },
    "ordinary words": {
+    "the word itself": 0.29092857241630554,
     "J-lens": 0.49214285612106323,
     "slope: later": 0.4845000207424164,
     "removal: later": 0.5780714750289917
@@ -40,11 +46,13 @@
   },
   "8": {
    "all words": {
+    "the word itself": 0.45500004291534424,
     "J-lens": 0.6459999084472656,
     "slope: later": 0.6580713987350464,
     "removal: later": 0.717285692691803
    },
    "ordinary words": {
+    "the word itself": 0.32278570532798767,
     "J-lens": 0.632357120513916,
     "slope: later": 0.6345714330673218,
     "removal: later": 0.6910000443458557
@@ -52,11 +60,13 @@
   },
   "10": {
    "all words": {
+    "the word itself": 0.45235714316368103,
     "J-lens": 0.7264285683631897,
     "slope: later": 0.8054285645484924,
     "removal: later": 0.8424999713897705
    },
    "ordinary words": {
+    "the word itself": 0.3423571288585663,
     "J-lens": 0.720714271068573,
     "slope: later": 0.802142858505249,
     "removal: later": 0.8231428861618042
