@@ -15,3 +15,9 @@ Written by Claude, the AI assistant used in this project, on 30 December 2026. F
 5. The stand-out score (how far the ten words stand out from the rest) sorts J-lens readings: the top third beats the bottom third by 10 points or more at most depths in all three models.
 6. Steps the model never writes down: the J-lens shows them in its top ten at least as often as the removal lens does.
 7. In Llama, for sums like (13 + 8) * 2, the J-lens shows the middle result in its top ten for more than half of the sums the model gets right.
+
+## Added at about 8:00 pm IST, after the Qwen2.5-1.5B scores
+
+Prediction 5 failed in Qwen2.5-1.5B: the stand-out score only sorts readings in GPT-2. A second look at GPT-2 turned up another free sign: **agreement**, meaning how well the J-lens and the removal lens agree at the same spot. It has only been tried on GPT-2 so far.
+
+8. Agreement sorts J-lens readings in Qwen2.5-1.5B, Llama 3.1 8B and Qwen3-4B too: rank correlation 0.25 or more with the share of right words at most depths in each.
