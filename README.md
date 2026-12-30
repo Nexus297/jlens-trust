@@ -1,13 +1,203 @@
 # When can you trust the J-lens?
 
-A lens turns a language model's inner state at one word into a list of words. This project checks the J-lens's lists against what really happens when the state is taken away, fits a new lens to real removals, and looks for a sign that tells which readings to believe.
+A lens turns a language model's inner state at one word into a list of words. The [Jacobian lens](https://transformer-circuits.pub/2026/workspace/) (J-lens) does this with slopes: if the state changed a tiny bit, which words would become more likely, on average?
 
-**Work in progress.** GPT-2 is done. Qwen2.5 1.5B, Llama 3.1 8B and Qwen3 4B are running now, and [the predictions for them](PREDICTIONS.md) were written first. The full write-up comes with those results.
+This project checks those lists against what really happens when the state is taken out of the model. It also fits a second lens to 20,000 real removals, the **removal lens**, to see how much better a lens of the same kind can do.
 
-- **Start with** [`notebooks/walkthrough.ipynb`](notebooks/walkthrough.ipynb): the whole idea on one sentence, in small steps
-- `lenskit/`: the building blocks, one job per file
-- `experiments/`: the steps in order, `1_fit.py` to `6_cutoffs.py`
+## The short answer
 
-![GPT-2: how many of the ten named words were right](figures/right_words.png)
+| You want to know | Trust the J-lens? | What the tests show |
+|---|---|---|
+| The very next word, read late in the model | **Yes** | 92% to 98% of its ten words are right at the last depth tested |
+| A step the model works through but never writes down | **Often** | in its top ten for 37 of 41 two-step questions and all 22 sums in Llama 3.1 8B, but only 6 of 13 and 12 of 30 questions in the Qwen models |
+| What a state does to the next 15 words, read early | **No** | at the first depth tested, 13% to 31% of its words are right, about as many as when you just name words similar to the one on the page |
+| What turning a thought up or down does | **No** | at the first three depths 8% to 26% of its words are right, and the removal lens is hardly better (7% to 30%) |
+| Whether one single reading is a good one | **No free sign** | two signs worked in GPT-2 and failed in the three bigger models. If a reading matters, run the model once more without the thought |
 
-The code was written and run with the help of Claude, an AI assistant.
+![How many of the ten named words were right, in four models](figures/right_words.png)
+
+When a thought is taken out, the removal lens names more right words than the J-lens at all 20 depths in four models. Early on it gets 38% to 48% right. But part of that lead comes from knowing what removal does in general, and the removal lens is much worse at showing hidden steps.
+
+**So the two lenses answer different questions.** The J-lens shows what the model is working with. The removal lens tells better what a thought will do.
+
+## The test
+
+1. Pick one word in a text (the *slot*) and one depth in the model.
+2. Run the text as it is. Run it again with the average state in the slot (the *blank*). The state minus the blank is the *thought*, and the difference between the two runs is what the thought really did.
+3. Ask each lens for the ten words it thinks the thought pushes up.
+4. A named word is **right** if it is among the 5% most pushed up in reality. Guessing gives 5%.
+
+The slot is word 17 of a 32-word piece. ("Word" here means a token: most are whole words, some are parts of words, commas or blank lines.) *Later* means the 15 words after the next one, and *now* means the very next word. Lenses are fitted on Wikipedia, children's stories, news, code and film reviews. They are scored on fresh texts of four of those kinds and on three kinds never used for fitting: chats, maths questions and government reports.
+
+## Results
+
+Right words out of ten for the *later* words, average of seven kinds of text. The last row for each model is the lead on the three kinds of text the removal lens never saw, with a 95% interval.
+
+| | early | | middle | | late |
+|---|---|---|---|---|---|
+| **GPT-2 small**, after block | **2** | **4** | **6** | **8** | **10** |
+| No lens: words similar to the word itself | 29% | 37% | 43% | 46% | 45% |
+| J-lens | 31% | 41% | 53% | 65% | 72% |
+| J-lens built on our texts, aimed at the same words | 31% | 41% | 53% | 67% | 80% |
+| Removal lens | 47% | 55% | 63% | 72% | 84% |
+| Lead over the J-lens on unseen kinds, in points | +14 (12 to 16) | +12 (10 to 13) | +7 (5 to 8) | +4 (2 to 6) | +11 (9 to 13) |
+| **Qwen2.5 1.5B**, after block | **6** | **11** | **16** | **21** | **25** |
+| No lens: words similar to the word itself | 27% | 21% | 32% | 35% | 34% |
+| J-lens | 23% | 21% | 35% | 36% | 13% |
+| J-lens built on our texts, aimed at the same words | 25% | 21% | 33% | 39% | 37% |
+| Removal lens | 46% | 27% | 40% | 44% | 28% |
+| Lead over the J-lens on unseen kinds, in points | +15 (13 to 18) | +2 (1 to 4) | +1 (-1 to 3) | +6 (4 to 8) | +12 (10 to 14) |
+| **Qwen3 4B**, after block | **8** | **13** | **19** | **25** | **31** |
+| No lens: words similar to the word itself | 33% | 34% | 36% | 45% | 46% |
+| J-lens | 29% | 27% | 38% | 59% | 73% |
+| Removal lens | 48% | 48% | 51% | 76% | 81% |
+| Lead over the J-lens on unseen kinds, in points | +16 (14 to 19) | +15 (13 to 17) | +11 (8 to 13) | +14 (12 to 16) | +4 (2 to 6) |
+| **Llama 3.1 8B**, after block | **7** | **12** | **17** | **22** | **27** |
+| No lens: words similar to the word itself | 13% | 24% | 29% | 28% | 26% |
+| J-lens | 13% | 25% | 36% | 48% | 59% |
+| Removal lens | 38% | 40% | 52% | 59% | 69% |
+| Lead over the J-lens on unseen kinds, in points | +19 (17 to 21) | +9 (7 to 11) | +9 (7 to 11) | +6 (4 to 9) | +7 (4 to 9) |
+
+**The very next word.** The J-lens gets 17% right at the first depth and 92% to 98% at the last. A removal lens aimed at the next word gets 65% to 75% and 99% to 100%.
+
+**Another position, and the next 90 words.** With the slot at word 33 of 128, the removal lens leads by 0 to 34 points.
+
+## Is it a fair comparison?
+
+- **Same texts, same aim.** For GPT-2 and Qwen2.5 there is also a J-lens built from scratch on the same mix of texts and aimed at the same 15 words. It scores about like the published one until late in the model. The removal lens beats it at 9 of 10 depths. The exception is the last depth in Qwen2.5, where it also loses to the guess without a lens.
+- **Read at its best.** The published lenses aim at the state before the model's last scaling step, so their guess has to go through that step. The reading of the blank is also subtracted, which helps the J-lens at 16 of 20 depths. At the other four the usual reading is up to 9 points better, and still behind the removal lens.
+- **Not luck.** The brackets in the table are 95% intervals from drawing the test texts again 4,000 times. One of the 20 includes zero.
+- **Not the cut-offs.** In GPT-2 and Llama, the removal lens stays ahead with 5, 10 or 25 named words, with "right" meaning the top 1%, 5% or 10%, and at every depth.
+- **Not only commas.** The removal lens often names commas and blank lines. They do change, but they tell you little. Its lead stays when only ordinary words count: four letters or more, without the 100 most common ones.
+- **Partly a general habit.** Taking out any thought has some effects in common, and the removal lens has learned them. Without them, about half of its lead or more is left in the first three models. In Llama it is 40% to 50%, and nothing after block 22.
+
+| Lead of the removal lens, in points | early | | middle | | late |
+|---|---|---|---|---|---|
+| **GPT-2 small**: as it is | +17 | +14 | +10 | +9 | +12 |
+| general habit taken away | +15 | +12 | +9 | +10 | +19 |
+| ordinary words only | +13 | +10 | +9 | +6 | +10 |
+| **Qwen2.5 1.5B**: as it is | +23 | +5 | +6 | +8 | +14 |
+| general habit taken away | +12 | +6 | +9 | +8 | +31 |
+| ordinary words only | +14 | +4 | +5 | +8 | +25 |
+| **Qwen3 4B**: as it is | +18 | +21 | +14 | +18 | +6 |
+| general habit taken away | +16 | +12 | +9 | +9 | +7 |
+| ordinary words only | +15 | +12 | +7 | +10 | +8 |
+| **Llama 3.1 8B**: as it is | +25 | +15 | +15 | +10 | +9 |
+| general habit taken away | +10 | +7 | +7 | 0 | +4 |
+| ordinary words only | +17 | +7 | +10 | +7 | +7 |
+
+## Does it hold for other changes?
+
+The removal lens learned from one kind of change: the average state goes in. So it was tested on three others.
+
+![Right words for four ways of changing the same thought](figures/other_changes.png)
+
+- **Swapped with another text's thought:** the removal lens is ahead at 18 of 20 depths, usually by less than for removals. The J-lens is ahead at the first depth in Llama and the second in Qwen2.5.
+- **Made twice as strong, or a fifth weaker:** at the first three depths both lenses are poor, with 7% to 30% right. At the last two, the removal lens is 6 to 36 points ahead.
+- **The same thought in 24 other sentences:** the two lenses describe its effects about equally well in GPT-2. At the first three depths of the bigger models, the J-lens does it better. So the removal lens is about what a thought does *here*, and the J-lens more about what it does *in general*.
+
+## Why the J-lens misses
+
+The J-lens averages slopes over many texts, and each slope is measured with that text's own thought still in the slot. In GPT-2, what a small nudge does on top of another thought hardly agrees between two sentences: a match of 0.05 out of 1 after block 2, and 0.39 after block 10. A whole thought in an emptied slot is much steadier, at 0.25 and 0.74. An average can only keep what the sentences have in common, and early in the model that is very little. This was only measured in GPT-2.
+
+![How steady a thought's effect is from sentence to sentence](figures/steadiness.png)
+
+## Steps the model never writes down
+
+Some questions need a step in between. For "The capital of the country where the city of Barcelona is located is", a model has to work out Spain before it can say Madrid. The table counts how often that hidden step was among a lens's ten words at one of the five depths. Only questions the model answered correctly count.
+
+| | Answered right | J-lens | J++ lens | Removal lens |
+|---|---|---|---|---|
+| Qwen2.5 1.5B, questions | 13 | 6 | 4 | 0 |
+| Qwen3 4B, questions | 30 | 12 | 21 | 0 |
+| Llama 3.1 8B, questions | 41 | 37 | not tested | 12 |
+| Llama 3.1 8B, sums like (13 + 8) * 2 | 22 | 22 | not tested | 4 |
+
+As a control, another question's hidden step was never among the ten words, except for sums (3 of 22 for the J-lens).
+
+This is the J-lens's strength, and the removal lens misses it. A hidden step doesn't have to change the next words much to be there.
+
+## Which single readings to believe
+
+Two signs cost nothing extra: how far the ten words stand out from the rest, and how well the two lenses agree. Both work in GPT-2. Halfway through the model, readings where the lenses agree most have 76% right words, against 34% where they agree least.
+
+In the three bigger models neither sign is strong enough. The third where the lenses agree most is only 2 to 22 points better than the third where they agree least. A yes/no rule built on it beats "always give the commoner answer" by 4 points at most. For any single reading that matters, one more run without the thought settles it.
+
+![Right words, sorted by how well the two lenses agree](figures/agreement.png)
+
+## Predictions
+
+[PREDICTIONS.md](PREDICTIONS.md) was written before the bigger models had results. Later checks got their own predictions first.
+
+| | Prediction | Outcome |
+|---|---|---|
+| 1 | The removal lens beats the J-lens on later words, by less or not at all in Llama | Held, and Llama's gain is as big as the others |
+| 2 | In Qwen2.5 it also beats the R-lens and the J++ lens at every depth | Held |
+| 3 | On unseen kinds of text the gain in Qwen2.5 is smaller but above zero | Held, though one interval includes zero |
+| 4 | On the next word it beats the logit lens, except at the last depths | Held, and it is ahead at the last depths too |
+| 5 | The stand-out sign sorts readings in the bigger models | **Failed** in all three |
+| 6 | The J-lens shows hidden steps at least as often | Held in all three |
+| 7 | In Llama it shows the middle result of more than half of the sums | Held, 22 of 22 |
+| 8 | The agreement sign sorts readings in the bigger models | **Failed** in all three |
+| 9 | The lead carries over to swapped thoughts, but smaller | Held |
+| 10 | For doubled or weakened thoughts, both lenses are poor in the first half, and within 5 points of each other | **Partly**: both are poor, but the removal lens is up to 9 points ahead in Qwen3 |
+| 11 | At least half of the lead is left without the general habit | Held in both Qwen models, **failed** in Llama |
+| 12 | The lead stays when only ordinary words count | Held in all three |
+
+## What went wrong on the way
+
+- The first version skipped the model's last scaling step when reading the J-lens. That made the J-lens look 5 to 18 points worse than it is.
+- The first explanation was that tiny nudges are the problem. A test showed that size hardly matters. What matters is whether another thought is already in the slot.
+- The first removal lens was fitted on Wikipedia only. Its gain vanished on stories and code. Fitting on mixed text fixed that.
+- Two signs for spotting good readings worked in GPT-2 and then failed in the bigger models.
+- The first headline was "the removal lens is better". The later checks showed that this is only half of the story: part of its lead is a general habit, and it misses the hidden steps.
+- Three runs ran out of memory and were repeated after a fix.
+
+## What this doesn't show
+
+- One position in short pieces of text, and effects on the next 15 words. One extra test used another position and the next 90 words.
+- The removal lens predicts what a thought does in its own sentence. That is not the same as showing everything the model has in mind.
+- "Right" depends on the 5% cut-off and on using only words that appear in the test texts. Other cut-offs gave the same order in the two models where they were tried.
+- The lenses of the three bigger models were fitted once. In GPT-2, a second fit on the same texts gave the same numbers to within 0.1 points, and two fits on other texts stayed within 0.7 points.
+
+## Closest work
+
+- [Verbalizable Representations Form a Global Workspace in Language Models](https://transformer-circuits.pub/2026/workspace/): the J-lens itself
+- [R-lens](https://www.alignmentforum.org/posts/nv8oedrnLXKRzNEL9/r-lens-making-j-lens-more-faithful-on-early-layers) and [J++ lens](https://www.lesswrong.com/posts/nc9dHfcB22JdMzGbr/paper-j-lens-jacobian-filtering-enables-more-faithful): better slopes
+- [J-Lens: A Failed Replication on GPT-2](https://www.lesswrong.com/posts/tgn3pD2gLpZvepkWk/j-lens-a-failed-replication-on-gpt-2): tests next-word prediction only
+- [A Mathematical Theory of the Jacobian Lens](https://arxiv.org/pdf/2610.31955): how consistent directions are across texts
+- [Sparse Autoencoders Encode Both Concepts and Functions](https://arxiv.org/pdf/2607.24645) and [Pre-Intervention Prediction of SAE Steering Side Effects](https://arxiv.org/pdf/2606.08365): how much a feature's effect changes between contexts
+
+## The code, piece by piece
+
+**Start with [`notebooks/walkthrough.ipynb`](notebooks/walkthrough.ipynb)**: the whole idea on one sentence, in small steps.
+
+| File | What it does |
+|---|---|
+| `lenskit/model.py` | loads a model and swaps the state at one word |
+| `lenskit/effect.py` | runs a text with and without a thought |
+| `lenskit/lens.py` | reads published lenses and fits our own |
+| `lenskit/slope.py` | builds a J-lens from scratch, as a fair comparison |
+| `lenskit/score.py` | scores a reading against what really happened |
+| `lenskit/text.py` | gets the texts |
+| `experiments/1_fit.py`, `2_evaluate.py` | fit the lenses, then score them on fresh text |
+| `experiments/3_why.py`, `4_steps.py` | why the J-lens misses, and the hidden steps |
+| `experiments/6_cutoffs.py` to `10_ordinary_words.py` | the checks |
+| `experiments/summary.py`, `figures.py` | print every number and draw every chart used here |
+
+```
+pip install -r requirements.txt
+python experiments/1_fit.py openai-community/gpt2 gpt2-small gpt2 J-lens 1,3,5,7,9 20000 out/gpt2 128 128
+python experiments/2_evaluate.py openai-community/gpt2 gpt2-small gpt2 J-lens out/gpt2/lenses.pt results/gpt2
+python experiments/summary.py results/gpt2
+```
+
+Block numbers in the commands count from 0, and in all results from 1. The fitted GPT-2 lens is in `lenses/gpt2.pt`.
+
+## Who did what
+
+The question and direction are by Tejas Khare. The code, the runs and the first draft of this text were made with Claude, an AI assistant.
+
+## Licence
+
+MIT. The published lenses come from [neuronpedia/jacobian-lens](https://huggingface.co/neuronpedia/jacobian-lens) under their own licences.

@@ -1,0 +1,66 @@
+{
+ "model": "Qwen/Qwen3-4B",
+ "ordinary words": 7852,
+ "blocks": {
+  "8": {
+   "all words": {
+    "the word itself": 0.332571417093277,
+    "J-lens": 0.29342854022979736,
+    "removal: later": 0.4518571197986603
+   },
+   "ordinary words": {
+    "the word itself": 0.19128572940826416,
+    "J-lens": 0.17192858457565308,
+    "removal: later": 0.323928564786911
+   }
+  },
+  "13": {
+   "all words": {
+    "the word itself": 0.3362143039703369,
+    "J-lens": 0.2646428644657135,
+    "removal: later": 0.4733571410179138
+   },
+   "ordinary words": {
+    "the word itself": 0.1867857128381729,
+    "J-lens": 0.25035715103149414,
+    "removal: later": 0.3717857003211975
+   }
+  },
+  "19": {
+   "all words": {
+    "the word itself": 0.355428546667099,
+    "J-lens": 0.3757857382297516,
+    "removal: later": 0.5020714402198792
+   },
+   "ordinary words": {
+    "the word itself": 0.19671429693698883,
+    "J-lens": 0.3669999837875366,
+    "removal: later": 0.43942856788635254
+   }
+  },
+  "25": {
+   "all words": {
+    "the word itself": 0.44842857122421265,
+    "J-lens": 0.5806428790092468,
+    "removal: later": 0.7350000143051147
+   },
+   "ordinary words": {
+    "the word itself": 0.2514999806880951,
+    "J-lens": 0.6076428890228271,
+    "removal: later": 0.7090713977813721
+   }
+  },
+  "31": {
+   "all words": {
+    "the word itself": 0.45735713839530945,
+    "J-lens": 0.7296428680419922,
+    "removal: later": 0.7845000624656677
+   },
+   "ordinary words": {
+    "the word itself": 0.2807857096195221,
+    "J-lens": 0.760785698890686,
+    "removal: later": 0.8379285335540771
+   }
+  }
+ }
+}

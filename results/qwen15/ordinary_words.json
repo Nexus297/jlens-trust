@@ -1,0 +1,86 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "ordinary words": 7852,
+ "blocks": {
+  "6": {
+   "all words": {
+    "the word itself": 0.2673571705818176,
+    "J-lens": 0.22607144713401794,
+    "R-lens": 0.2566428780555725,
+    "slope: later": 0.24242857098579407,
+    "removal: later": 0.4362143278121948
+   },
+   "ordinary words": {
+    "the word itself": 0.17257143557071686,
+    "J-lens": 0.18078573048114777,
+    "R-lens": 0.2152142971754074,
+    "slope: later": 0.1712142676115036,
+    "removal: later": 0.3212142884731293
+   }
+  },
+  "11": {
+   "all words": {
+    "the word itself": 0.21007142961025238,
+    "J-lens": 0.21057142317295074,
+    "R-lens": 0.21564285457134247,
+    "slope: later": 0.2004285752773285,
+    "removal: later": 0.25792860984802246
+   },
+   "ordinary words": {
+    "the word itself": 0.13785715401172638,
+    "J-lens": 0.20242859423160553,
+    "R-lens": 0.20878572762012482,
+    "slope: later": 0.19828571379184723,
+    "removal: later": 0.2434285581111908
+   }
+  },
+  "16": {
+   "all words": {
+    "the word itself": 0.3206428587436676,
+    "J-lens": 0.34950003027915955,
+    "R-lens": 0.3630000054836273,
+    "slope: later": 0.32649996876716614,
+    "removal: later": 0.3930000066757202
+   },
+   "ordinary words": {
+    "the word itself": 0.20999999344348907,
+    "J-lens": 0.36157143115997314,
+    "R-lens": 0.3701428771018982,
+    "slope: later": 0.34121426939964294,
+    "removal: later": 0.4132857322692871
+   }
+  },
+  "21": {
+   "all words": {
+    "the word itself": 0.350857138633728,
+    "J-lens": 0.38157138228416443,
+    "R-lens": 0.42085719108581543,
+    "slope: later": 0.3897857666015625,
+    "removal: later": 0.41921430826187134
+   },
+   "ordinary words": {
+    "the word itself": 0.24328570067882538,
+    "J-lens": 0.4201428294181824,
+    "R-lens": 0.44200003147125244,
+    "slope: later": 0.4509999752044678,
+    "removal: later": 0.49978572130203247
+   }
+  },
+  "25": {
+   "all words": {
+    "the word itself": 0.34071433544158936,
+    "J-lens": 0.13457141816616058,
+    "R-lens": 0.1346428394317627,
+    "slope: later": 0.3587857186794281,
+    "removal: later": 0.27135714888572693
+   },
+   "ordinary words": {
+    "the word itself": 0.23835715651512146,
+    "J-lens": 0.14221428334712982,
+    "R-lens": 0.14307142794132233,
+    "slope: later": 0.35178568959236145,
+    "removal: later": 0.39585715532302856
+   }
+  }
+ }
+}

@@ -109,7 +109,9 @@ print("J-lens:", count_right(j_lens), "of 10 | removal lens:", count_right(remov
 text("""
 ## 7. Should you trust this reading?
 
-The free trust score asks how far the ten named words stand out from all the others, in standard deviations. In the full test, readings that stand out are right far more often. Compare "Paris" with a word that carries little meaning of its own.
+In GPT-2 there is a free sign: how far the ten named words stand out from all the others, in standard deviations. Readings that stand out are right far more often. Compare "Paris" with a word that carries little meaning of its own.
+
+**Don't rely on this in other models.** The same sign failed in all three bigger models we tested. The check that always works is step 3: run the model once more without the thought.
 """)
 code("""
 def stand_out(lens_scores):
@@ -152,7 +154,8 @@ text("""
 1. Why do we compare with a blank instead of setting the state to zero?
 2. The J-lens and the removal lens are both one table per block. What is different about how they were made?
 3. Why does the fit use one set of texts and the score another?
-4. A reading names ten words and four are right. Is that good? What would you compare it with?
+4. A reading names ten words and four are right. Is that good? What would you compare it with? (One idea: name ten words similar to the one on the page, without any lens.)
+5. The J-lens is worse at saying what a thought does, but better at showing hidden steps. How can both be true?
 """)
 nb = nbf.v4.new_notebook(cells=cells, metadata={"kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"}, "language_info": {"name": "python"}})
 NotebookClient(nb, timeout=900, kernel_name="python3", resources={"metadata": {"path": "."}}).execute()
