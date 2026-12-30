@@ -30,7 +30,8 @@ if not small:
 result = {"model": name, "blocks": {b + 1: {} for b in blocks}}; keep = {}
 for s, (ids, slot, after) in sets.items():
     zero = blank                                                                                             # one blank for every kind of text
-    T = removals(model, ids, slot, after, blocks, zero, BATCH, NUDGE if s == "home" and not half else 0); say("ran", s)
+    batch = BATCH * LENGTH // ids.shape[1]                                                                   # longer texts go in smaller groups, so they fit in memory
+    T = removals(model, ids, slot, after, blocks, zero, batch, NUDGE if s == "home" and not half else 0); say("ran", s)
     for b in blocks:
         res = result["blocks"][b + 1].setdefault(s, {}); reads = {k: words(guess(k, b, T[b]["state"], zero[b])) for k in L}
         usual = words(model.norm((T[b]["state"] @ L[kinds[0]][0][b].T).to(next(model.norm.parameters()).dtype)))                       # the J-lens as people normally read it, blank not subtracted

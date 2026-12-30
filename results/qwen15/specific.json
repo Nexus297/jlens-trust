@@ -1,0 +1,90 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "blocks": {
+  "6": {
+   "J-lens": {
+    "as it is": 0.22171425819396973,
+    "wrong thought": 0.135642871260643,
+    "special words": 0.2247857004404068
+   },
+   "slope: later": {
+    "as it is": 0.2434999793767929,
+    "wrong thought": 0.16742856800556183,
+    "special words": 0.22592858970165253
+   },
+   "removal: later": {
+    "as it is": 0.45185717940330505,
+    "wrong thought": 0.2750714421272278,
+    "special words": 0.34785711765289307
+   }
+  },
+  "11": {
+   "J-lens": {
+    "as it is": 0.21228572726249695,
+    "wrong thought": 0.0941428616642952,
+    "special words": 0.20878571271896362
+   },
+   "slope: later": {
+    "as it is": 0.20250000059604645,
+    "wrong thought": 0.09564284980297089,
+    "special words": 0.21564282476902008
+   },
+   "removal: later": {
+    "as it is": 0.2613571584224701,
+    "wrong thought": 0.10992857068777084,
+    "special words": 0.26442858576774597
+   }
+  },
+  "16": {
+   "J-lens": {
+    "as it is": 0.3352856934070587,
+    "wrong thought": 0.10214287042617798,
+    "special words": 0.3044999837875366
+   },
+   "slope: later": {
+    "as it is": 0.3205714523792267,
+    "wrong thought": 0.1104285791516304,
+    "special words": 0.3150714337825775
+   },
+   "removal: later": {
+    "as it is": 0.3927857279777527,
+    "wrong thought": 0.11792857944965363,
+    "special words": 0.3985714614391327
+   }
+  },
+  "21": {
+   "J-lens": {
+    "as it is": 0.3597857356071472,
+    "wrong thought": 0.07414285838603973,
+    "special words": 0.3939286172389984
+   },
+   "slope: later": {
+    "as it is": 0.3781428635120392,
+    "wrong thought": 0.10485714673995972,
+    "special words": 0.4123570919036865
+   },
+   "removal: later": {
+    "as it is": 0.4351428747177124,
+    "wrong thought": 0.09700000286102295,
+    "special words": 0.47271424531936646
+   }
+  },
+  "25": {
+   "J-lens": {
+    "as it is": 0.13085715472698212,
+    "wrong thought": 0.04935714602470398,
+    "special words": 0.1380000114440918
+   },
+   "slope: later": {
+    "as it is": 0.3563571274280548,
+    "wrong thought": 0.1039285734295845,
+    "special words": 0.4724999964237213
+   },
+   "removal: later": {
+    "as it is": 0.26899999380111694,
+    "wrong thought": 0.1022857204079628,
+    "special words": 0.4505000114440918
+   }
+  }
+ }
+}
