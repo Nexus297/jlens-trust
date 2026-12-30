@@ -68,7 +68,7 @@ Right words out of ten for the *later* words, average of seven kinds of text. Th
 - **Read at its best.** The published lenses aim at the state before the model's last scaling step, so their guess has to go through that step. The reading of the blank is also subtracted, which helps the J-lens at 16 of 20 depths. At the other four the usual reading is up to 9 points better, and still behind the removal lens.
 - **Not luck.** The brackets in the table are 95% intervals from drawing the test texts again 4,000 times. One of the 20 includes zero.
 - **Not the cut-offs.** In GPT-2 and Llama, the removal lens stays ahead with 5, 10 or 25 named words, with "right" meaning the top 1%, 5% or 10%, and at every depth.
-- **Not only commas.** The removal lens often names commas and blank lines. They do change, but they tell you little. Its lead stays when only ordinary words count: four letters or more, without the 100 most common ones.
+- **Not only commas.** The removal lens often names commas, blank lines and word fragments. Its lead stays when only ordinary words count: four letters or more, without the 100 most common ones.
 - **Partly a general habit.** Taking out any thought has some effects in common, and the removal lens has learned them. Without them, about half of its lead or more is left in the first three models. In Llama it is 40% to 50%, and nothing after block 22.
 
 | Lead of the removal lens, in points | early | | middle | | late |
@@ -157,6 +157,7 @@ In the three bigger models neither sign is strong enough. The third where the le
 
 - One position in short pieces of text, and effects on the next 15 words. One extra test used another position and the next 90 words.
 - The removal lens predicts what a thought does in its own sentence. That is not the same as showing everything the model has in mind.
+- The removal lens is harder to read. In the bigger models, 35% to 58% of its words are whole words at all but one depth. The rest are commas, blank lines and word fragments. They really do change, but they tell a person little. For the J-lens it is 61% to 88% from the second depth on.
 - "Right" depends on the 5% cut-off and on using only words that appear in the test texts. Other cut-offs gave the same order in the two models where they were tried.
 - The lenses of the three bigger models were fitted once. In GPT-2, a second fit on the same texts gave the same numbers to within 0.1 points, and two fits on other texts stayed within 0.7 points.
 
@@ -166,6 +167,8 @@ In the three bigger models neither sign is strong enough. The third where the le
 - [R-lens](https://www.alignmentforum.org/posts/nv8oedrnLXKRzNEL9/r-lens-making-j-lens-more-faithful-on-early-layers) and [J++ lens](https://www.lesswrong.com/posts/nc9dHfcB22JdMzGbr/paper-j-lens-jacobian-filtering-enables-more-faithful): better slopes
 - [J-Lens: A Failed Replication on GPT-2](https://www.lesswrong.com/posts/tgn3pD2gLpZvepkWk/j-lens-a-failed-replication-on-gpt-2): tests next-word prediction only
 - [A Mathematical Theory of the Jacobian Lens](https://arxiv.org/pdf/2610.31955): how consistent directions are across texts
+- [Tuned Lens](https://arxiv.org/abs/2303.08112) and [Future Lens](https://arxiv.org/abs/2311.04897): tables fitted to predict what the model says next, or a few words later. The removal lens is fitted on what changes when the state is taken out. Neither was tested here
+- [AtP*](https://arxiv.org/abs/2403.00745): where slope-based guesses about swapping a state go wrong
 - [Sparse Autoencoders Encode Both Concepts and Functions](https://arxiv.org/pdf/2607.24645) and [Pre-Intervention Prediction of SAE Steering Side Effects](https://arxiv.org/pdf/2606.08365): how much a feature's effect changes between contexts
 
 ## The code, piece by piece

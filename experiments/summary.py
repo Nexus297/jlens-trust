@@ -80,6 +80,17 @@ for folder in sys.argv[1:]:
             for way, r in row.items():
                 print(f"  after block {int(b):2d}, {way}: " + "  ".join(f"{n} {v:.0%}" for n, v in r.items()))
 
+    examples = load(folder, "examples")
+    if examples:
+        print("\nHow readable? Share of whole words (four letters or more) in the 60 example readings")
+        for b in examples["examples"][0]["depths"]:
+            line = []
+            for lens, name in (("J-lens", "J-lens"), ("ours", "removal lens")):
+                words = [w for e in examples["examples"] for w in e["depths"][b][lens]["words"]]
+                whole = [w for w in words if w.startswith(" ") and w[1:].isalpha() and len(w) > 4]
+                line.append(f"{name} {len(whole) / len(words):.0%}")
+            print(f"  after block {int(b):2d}: " + "  ".join(line))
+
     steps = load(folder, "steps")
     if steps:
         for label in ("facts", "sums"):
