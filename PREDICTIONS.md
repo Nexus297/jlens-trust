@@ -29,3 +29,9 @@ GPT-2 showed that the removal lens carries over from removing a thought to swapp
 9. Swapped thoughts: the removal lens names more right words than the J-lens at most depths in Qwen2.5-1.5B, Qwen3-4B and Llama 3.1 8B, with a smaller gain than for removals.
 10. Doubled or slightly weakened thoughts: in the first half of each model, both lenses get fewer right words than for removals, and neither is ahead by more than 5 points.
 11. The gain is about each thought and not about words that most thoughts push up: after the general habit is taken away, at least half of the gain is left at most depths in each model.
+
+## Added at about 9:15 pm IST, after one more check on GPT-2
+
+In the first readings from Qwen3-4B, the removal lens often names commas and dashes. In GPT-2 its gain hardly shrinks when only ordinary words count (four letters or more, without the 100 most common ones). The bigger models had not been tested on this yet.
+
+12. Ordinary words only: the removal lens still beats the J-lens at most depths in each of the three bigger models, with a smaller gain than for all words.
