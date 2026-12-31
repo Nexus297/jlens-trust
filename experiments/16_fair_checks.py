@@ -4,13 +4,13 @@
                    A lens that only learned what nearly every removal does gets nothing for it here
   ordinary words = only words of four or more letters count, without the 100 most common ones, so commas and word pieces don't help
 
-Usage: python experiments/16_fair_checks.py MODEL FOLDER STEM LENSFILE FAIRFILE OUT [half] [n=300] [blanks=FILE]"""
+Usage: python experiments/16_fair_checks.py MODEL FOLDER STEM LENSFILE FAIRFILE OUT [half|fp16] [tight] [n=300] [blanks=FILE]"""
 import json, os, sys, time
 import torch
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from lenskit.backup import LENGTH, SLOT, blanks, usual_and_fair
 from lenskit.lens import published, read
-from lenskit.model import Model
+from lenskit.model import Model, number_type
 from lenskit.rest import states
 from lenskit.score import hits
 from lenskit.text import TEST, all_tokens, common_words, pieces
@@ -22,12 +22,12 @@ torch.backends.cuda.matmul.allow_tf32 = True
 start = time.time()
 def say(*a): print(f"[{time.time() - start:5.0f}s]", *a, flush=True)
 
-model = Model(name, device, torch.bfloat16 if "half" in sys.argv else torch.float32)
+model = Model(name, device, number_type(sys.argv), "tight" in sys.argv)
 everything = common_words(model.tok, model.word_rows.shape[0])
 counts = sum(torch.bincount(all_tokens(model.tok, source, 700_000), minlength=model.word_rows.shape[0]) for source in TEST.values())
 whole = torch.tensor([i for i in everything.tolist() if (t := model.tok.decode([i])).startswith(" ") and t[1:].isalpha() and len(t) > 4])
 ordinary = whole[counts[whole].argsort(descending=True)[100:]]
-lists = {k: (r := model.word_rows[v.to(device)].float()) - r.mean(0) for k, v in (("all words", everything), ("ordinary words", ordinary))}
+lists = {k: (r := model.rows_of(v)) - r.mean(0) for k, v in (("all words", everything), ("ordinary words", ordinary))}
 saved, fair = torch.load(lensfile, weights_only=True), torch.load(fairfile, weights_only=True); blocks = sorted(saved["blank"])
 J = published("J-lens", folder, stem); to = lambda t: t.float().to(device)
 blank, spread = blanks(model, saved["blank"], BATCH, option.get("blanks"))

@@ -4,13 +4,13 @@ The fair lens learns from the same thoughts after their 4 look-alikes were blank
 and the same 15 words to look at, so that the only difference between the two is what was blanked first.
 All lenses are then scored on new texts with the usual key, with the fairer key, and ("concepts", needs a public SAE) on single concepts.
 
-Usage: python experiments/15_fair_lens.py MODEL FOLDER STEM LENSFILE OUT [half] [concepts] [fit=20000] [n=300] [blanks=FILE]"""
+Usage: python experiments/15_fair_lens.py MODEL FOLDER STEM LENSFILE OUT [half|fp16] [tight] [concepts] [fit=20000] [n=300] [blanks=FILE]"""
 import json, os, sys, time
 import torch
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from lenskit.backup import FAR, LENGTH, SLOT, blanks, usual_and_fair
 from lenskit.lens import fit_best, published, read
-from lenskit.model import Model
+from lenskit.model import Model, number_type
 from lenskit.rest import rest, states
 from lenskit.sae import SAE
 from lenskit.score import match
@@ -24,9 +24,9 @@ torch.backends.cuda.matmul.allow_tf32 = True
 start = time.time()
 def say(*a): print(f"[{time.time() - start:5.0f}s]", *a, flush=True)
 
-model = Model(name, device, torch.bfloat16 if "half" in sys.argv else torch.float32)
+model = Model(name, device, number_type(sys.argv), "tight" in sys.argv)
 vocab = common_words(model.tok, model.word_rows.shape[0]).to(device)
-rows = model.word_rows[vocab].float(); rows = rows - rows.mean(0); CUT = int(0.05 * len(vocab))
+rows = model.rows_of(vocab); rows = rows - rows.mean(0); CUT = int(0.05 * len(vocab))
 def words(final): return final.to(device).float() @ rows.T
 saved = torch.load(lensfile, weights_only=True); blocks = sorted(saved["blank"])
 J = published("J-lens", folder, stem); J = {b: J[b].float().to(device) for b in blocks}
@@ -67,7 +67,7 @@ def grade(kind, b, key, claims, change):
 for kind in TEST:
     test = pieces(model.tok, TEST[kind], LENGTH, N, seed=61)
     for i in range(0, len(test), BATCH):
-        ids = test[i:i + BATCH]; kept, final = states(model, ids, blocks); normal = final[:, FAR].mean(1); itself = words(model.word_rows[ids[:, SLOT].to(device)])
+        ids = test[i:i + BATCH]; kept, final = states(model, ids, blocks); normal = final[:, FAR].mean(1); itself = words(model.rows_of(ids[:, SLOT]))
         for b in blocks:
             h = kept[b]; x = h[:, SLOT]; t = x - blank[b][SLOT]
             claims = {"J-lens": words(read(model, J[b], x, blank[b][SLOT], True)), "removal lens": words(t @ M[b].T), "usual twin": words(t @ tables["usual"][b].T), "fair lens": words(t @ tables["fair"][b].T), "similar words": itself}

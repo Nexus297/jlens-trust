@@ -68,8 +68,14 @@ First rounds of steps 11 and 12 on GPT-2 (700 texts) are in. With the look-alike
 
 ## Added on 31 December 2026 at about 10:25 pm IST, after steps 11 to 16 on GPT-2 and step 11 on Qwen2.5-1.5B
 
-Where the earlier ones stand: 14 and 22 and 23 held. 13 held at two of the first three depths. 15, 16, 17, 18, 19 and 20 failed, at least in part. In Qwen2.5-1.5B, removing the look-alikes even puts the J-lens ahead of the removal lens at the first three depths. In GPT-2 the fair lens beats the J-lens by every key tried so far, also after the general habit is taken away.
+Where the earlier ones stand: 13, 14, 22 and 23 held, 13 only just at the first depth (1.02 times). 15, 16, 17, 18, 19 and 20 failed, at least in part. In Qwen2.5-1.5B, removing the look-alikes even puts the J-lens ahead of the removal lens at the first three depths. In GPT-2 the fair lens beats the J-lens by every key tried so far, also after the general habit is taken away.
 
 24. **Swaps.** In GPT-2, when the state is swapped for another text's state and nothing else is touched, the fair lens beats the J-lens at all five depths, although it was fitted on something else.
 25. **Bigger model, fair lens.** In the bigger model that gets a fair lens (Qwen2.5-1.5B if time is short), the fair lens beats the J-lens by the fairer key at all five depths, and beats the old removal lens at the first three.
 26. **Bigger models, attention.** With attention patterns kept as they were, the J-lens gains at least 3 points at most depths in each bigger model that is tested.
+
+## Added on 31 December 2026 at about 11:01 pm IST, before any new number from Qwen3-4B or Llama 3.1 8B
+
+Two things came up. First, the two bigger models had been run with bfloat16 numbers to save space. In Qwen2.5-1.5B, a check on 8 texts showed that these are too coarse late in the model: the measured effect of a removal matched the exact one with 0.99, 0.96, 0.88, 0.77 and 0.76 at the five depths. The other 16-bit kind (float16) stayed at 0.99 or more. So the new tests on Qwen3-4B and Llama 3.1 8B use float16, and step 17 checks how much the old results of these two models suffered. Second, float16 is also about 8 times faster on the small GPU used tonight, so Llama 3.1 8B can take part after all.
+
+27. **Rounding.** In Qwen3-4B, with exact numbers, both lenses get more right words than with bfloat16 at the last two depths, and the removal lens is still ahead at all five depths in the main test.

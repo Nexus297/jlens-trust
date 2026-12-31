@@ -8,12 +8,12 @@ Here we take the strongest feature in the slot. Very common ones (active on more
 
 The lenses are asked about the feature alone. "Feature page" is the list of top words that Neuronpedia shows for a feature:
 its direction read straight through the model's word table.
-Usage: python experiments/12_single_concepts.py MODEL FOLDER STEM LENSFILE OUT [half] [n=300]"""
+Usage: python experiments/12_single_concepts.py MODEL FOLDER STEM LENSFILE OUT [half|fp16] [tight] [n=300]"""
 import json, os, sys, time
 import torch
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from lenskit.lens import published, read
-from lenskit.model import Model
+from lenskit.model import Model, number_type
 from lenskit.rest import rest, states
 from lenskit.sae import SAE
 from lenskit.score import match
@@ -28,9 +28,9 @@ start = time.time()
 def say(*a): print(f"[{time.time() - start:5.0f}s]", *a, flush=True)
 
 torch.backends.cuda.matmul.allow_tf32 = True
-model = Model(name, device, torch.bfloat16 if "half" in sys.argv else torch.float32)
+model = Model(name, device, number_type(sys.argv), "tight" in sys.argv)
 vocab = common_words(model.tok, model.word_rows.shape[0]).to(device)
-rows = model.word_rows[vocab].float(); rows = rows - rows.mean(0); CUT = int(0.05 * len(vocab))
+rows = model.rows_of(vocab); rows = rows - rows.mean(0); CUT = int(0.05 * len(vocab))
 def words(final): return final @ rows.T
 saved = torch.load(lensfile, weights_only=True); blocks = sorted(saved["blank"])
 J = published("J-lens", folder, stem); J = {b: J[b].float().to(device) for b in blocks}
@@ -67,7 +67,7 @@ for kind in TEST:
             def without(which):
                 g = h.clone(); g[:, 1:25] = g[:, 1:25] - part * which[None, :, None]; return rest(model, b, g)
             slot = torch.zeros(24, device=device); slot[SLOT - 1] = 1
-            itself = words(model.word_rows[ids[:, SLOT].to(device)].float()); empty = saved["blank"][b].float().to(device)
+            itself = words(model.rows_of(ids[:, SLOT])); empty = saved["blank"][b].float().to(device)
             claims = {"J-lens": words(read(model, J[b], x, x - v, True)), "removal lens": words(v @ M[b].T), "feature page": words(v), "similar words": itself}
             whole = {"J-lens": words(read(model, J[b], x, empty, True)), "removal lens": words(read(model, M[b], x, empty, False)),
                      "feature page": words(x - empty), "similar words": itself}

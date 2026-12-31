@@ -6,7 +6,7 @@ blanked, later words may simply look more at the others. To test this, remove th
   kept      = every attention pattern stays as it was in the untouched run, so nobody can look elsewhere
 
 If moving attention is what covers for the word, its own words should come out much more clearly with the patterns kept.
-Usage: python experiments/14_attention.py MODEL FOLDER STEM LENSFILE OUT [half] [n=300] [blanks=FILE]"""
+Usage: python experiments/14_attention.py MODEL FOLDER STEM LENSFILE OUT [half|fp16] [tight] [n=300] [blanks=FILE] [batch=50]"""
 import json, os, sys, time
 import torch
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -14,14 +14,14 @@ from transformers.masking_utils import AttentionMaskInterface, eager_mask
 from transformers.modeling_utils import AttentionInterface
 from lenskit.backup import FAR, LENGTH, LOOK_ALIKES, SLOT, alike_first, blanks
 from lenskit.lens import published, read
-from lenskit.model import Model
+from lenskit.model import Model, number_type
 from lenskit.rest import rest, states, with_blanks
 from lenskit.score import match
 from lenskit.text import TEST, common_words, pieces
 
 name, folder, stem, lensfile, out = sys.argv[1:6]
 option = dict(a.split("=") for a in sys.argv[6:] if "=" in a); N = int(option.get("n", 300))
-BATCH = 50
+BATCH = int(option.get("batch", 50))
 device = "cuda" if torch.cuda.is_available() else "cpu"
 torch.backends.cuda.matmul.allow_tf32 = True
 start = time.time()
@@ -42,13 +42,13 @@ def attention(module, query, key, value, mask, scaling=None, dropout=0.0, **kw):
 AttentionInterface.register("written out", attention)
 AttentionMaskInterface.register("written out", eager_mask)
 
-model = Model(name, device, torch.bfloat16 if "half" in sys.argv else torch.float32)
+model = Model(name, device, number_type(sys.argv), "tight" in sys.argv)
 check = pieces(model.tok, TEST["news"], LENGTH, 8, seed=61); before = states(model, check, [0])[1]
 model.lm.set_attn_implementation("written out"); after = states(model, check, [0])[1]
 gap = ((before - after).abs().mean() / before.abs().mean()).item()
 say("written-out attention gives the same result as the usual one, up to", round(gap, 5)); assert gap < 0.02
 vocab = common_words(model.tok, model.word_rows.shape[0]).to(device)
-rows = model.word_rows[vocab].float(); rows = rows - rows.mean(0); CUT = int(0.05 * len(vocab))
+rows = model.rows_of(vocab); rows = rows - rows.mean(0); CUT = int(0.05 * len(vocab))
 def words(final): return final @ rows.T
 saved = torch.load(lensfile, weights_only=True); blocks = sorted(saved["blank"])
 J = published("J-lens", folder, stem); J = {b: J[b].float().to(device) for b in blocks}
@@ -70,7 +70,7 @@ for kind in TEST:
         for b in blocks:
             h = kept[b]
             claims = {"J-lens": words(read(model, J[b], h[:, SLOT], blank[b][SLOT], True)), "removal lens": words(read(model, M[b], h[:, SLOT], blank[b][SLOT], False)),
-                      "similar words": words(model.word_rows[ids[:, SLOT].to(device)].float())}
+                      "similar words": words(model.rows_of(ids[:, SLOT]))}
             order = alike_first(h, blank[b], spread[b])[:, :LOOK_ALIKES]
             def after_blanking(places, how):
                 mode["now"] = how; return rest(model, b, with_blanks(h, blank[b], places))[:, FAR].mean(1)

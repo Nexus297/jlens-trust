@@ -8,13 +8,13 @@ For each text and depth, pick a few other words, blank them, and ask what the th
   best backup gone  = the one word that covers most for the slot was blanked first, found by trying them all ("search")
 
 The words can stand before or after the slot, so effects are measured further on, on 15 words that are never blanked.
-Usage: python experiments/11_backup_words.py MODEL FOLDER STEM LENSFILE OUT [half] [search] [n=300] [k=1,2,4,8] [blanks=FILE]"""
+Usage: python experiments/11_backup_words.py MODEL FOLDER STEM LENSFILE OUT [half|fp16] [tight] [search] [n=300] [k=1,2,4,8] [blanks=FILE] [batch=50]"""
 import json, os, sys, time
 import torch
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from lenskit.backup import AROUND, FAR, LENGTH, SLOT, alike_first, blanks
 from lenskit.lens import published, read
-from lenskit.model import Model
+from lenskit.model import Model, number_type
 from lenskit.rest import rest, states, with_blanks
 from lenskit.score import match
 from lenskit.text import TEST, common_words, pieces
@@ -22,15 +22,15 @@ from lenskit.text import TEST, common_words, pieces
 name, folder, stem, lensfile, out = sys.argv[1:6]
 option = dict(a.split("=") for a in sys.argv[6:] if "=" in a)
 N, KS = int(option.get("n", 300)), [int(k) for k in option.get("k", "1,2,4,8").split(",")]
-BATCH, NEAR = 50, slice(17, 32)                         # NEAR = the 15 later words of steps 1 to 10. FAR = 15 words after all blanked ones
+BATCH, NEAR = int(option.get("batch", 50)), slice(17, 32)                         # NEAR = the 15 later words of steps 1 to 10. FAR = 15 words after all blanked ones
 device = "cuda" if torch.cuda.is_available() else "cpu"
 torch.backends.cuda.matmul.allow_tf32 = True
 start = time.time()
 def say(*a): print(f"[{time.time() - start:5.0f}s]", *a, flush=True)
 
-model = Model(name, device, torch.bfloat16 if "half" in sys.argv else torch.float32)
+model = Model(name, device, number_type(sys.argv), "tight" in sys.argv)
 vocab = common_words(model.tok, model.word_rows.shape[0]).to(device)
-rows = model.word_rows[vocab].float(); rows = rows - rows.mean(0)
+rows = model.rows_of(vocab); rows = rows - rows.mean(0)
 CUT = int(0.05 * len(vocab))
 def words(final): return final @ rows.T
 
@@ -63,7 +63,7 @@ for kind in TEST:
             h = kept[b]
             claims = {"J-lens": words(read(model, J[b], h[:, SLOT], blank[b][SLOT], True)),
                       "removal lens": words(read(model, M[b], h[:, SLOT], blank[b][SLOT], False)),
-                      "similar words": words(model.word_rows[ids[:, SLOT].to(device)].float())}
+                      "similar words": words(model.rows_of(ids[:, SLOT]))}
             def after_blanking(places): return rest(model, b, with_blanks(h, blank[b], places))
             f = after_blanking(slot)
             grade(kind, b, "alone, near", claims, final[:, NEAR].mean(1) - f[:, NEAR].mean(1))
