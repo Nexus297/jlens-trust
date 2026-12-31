@@ -18,10 +18,10 @@ This project checks those lists against what really happens when the state is ta
 
 When a thought is taken out, the removal lens names more right words than the J-lens at all 20 depths in four models. Two things weaken that result:
 
-- **Other words can cover for the removed one.** With the most similar words blanked first, the removal lens is clearly ahead at only 10 of 20 depths. A new lens fitted on this fairer kind of removal, the *fair lens*, is ahead at all 10 depths in the two models where it was tried. [More on this below](#when-other-words-cover-for-the-removed-one)
+- **Other words can cover for the removed one.** With the most similar words blanked first, the removal lens is clearly ahead at only 10 of 20 depths. A new lens fitted on this fairer kind of removal, the *fair lens*, is ahead at all 10 depths in GPT-2 and Qwen2.5 1.5B, but only at the first two in Qwen3 4B. [More on this below](#when-other-words-cover-for-the-removed-one)
 - **Part of the lead is general knowledge** of what any removal does. The removal lens is also much worse at showing hidden steps.
 
-**So the two lenses answer different questions.** The J-lens shows what the model is working with. The removal lens tells better what a thought will do.
+**So the two lenses answer different questions.** The J-lens shows what the model is working with. The removal lens tells better what happens in this text when the thought is taken out, and that includes how other words step in for it.
 
 ## The test
 
@@ -106,7 +106,7 @@ So the test was repeated with a fairer answer key. First, the 4 words whose thou
 - **Sometimes any blank will do.** In Qwen2.5 1.5B after block 6 and Llama 3.1 8B after block 7, blanking 4 unrelated words already takes away nearly all of the lead. There, it seems to come from how the model reacts to any blank at all. In Llama, freezing attention shrinks the effect of such a removal to a tenth.
 - **A guess without a lens is hard to beat this far from the slot.** By the fairer key, naming words similar to the removed one does clearly better than the J-lens at 14 of 20 depths, and better than the removal lens at 13.
 
-**A better lens still exists.** The removal lens learned from removals in which other words could cover, so it never saw what a thought does without that cover. A second lens, the **fair lens**, was fitted on 20,000 fairer removals. A twin with the same texts and the usual removals shows what the fairer training adds.
+**Can a lens still do better?** The removal lens learned from removals in which other words could cover, so it never saw what a thought does without that cover. A second lens, the **fair lens**, was fitted on 20,000 fairer removals (10,000 in Qwen3 4B). A twin with the same texts and the usual removals shows what the fairer training adds.
 
 Right words out of ten by the fairer key, average of seven kinds of text:
 
@@ -126,12 +126,19 @@ Right words out of ten by the fairer key, average of seven kinds of text:
 | Twin: new texts, usual removals | 20% | 17% | 43% | 45% | 30% |
 | Fair lens: same texts, fairer removals | 47% | 46% | 50% | 47% | 28% |
 | Lead of the fair lens over the J-lens on unseen kinds, in points | +21 (19 to 24) | +13 (11 to 15) | +5 (3 to 7) | +20 (18 to 23) | +13 (11 to 15) |
+| **Qwen3 4B**, after block | **8** | **13** | **19** | **25** | **31** |
+| No lens: words similar to the word itself | 46% | 49% | 57% | 62% | 59% |
+| J-lens | 22% | 31% | 42% | 50% | 51% |
+| Removal lens | 25% | 30% | 37% | 55% | 62% |
+| Twin: new texts, usual removals | 25% | 32% | 36% | 54% | 55% |
+| Fair lens: same texts, fairer removals | 35% | 36% | 40% | 48% | 50% |
+| Lead of the fair lens over the J-lens on unseen kinds, in points | +12 (8 to 15) | +1 (-3 to 5) | -9 (-13 to -5) | -10 (-15 to -6) | -9 (-13 to -4) |
 
-- By this key the fair lens beats the J-lens at all 10 depths: by 9 to 18 points in GPT-2 and 8 to 23 in Qwen2.5 1.5B. Its lead in GPT-2 stays without the general habit and with ordinary words only.
-- It reads the same state with the same kind of table. So the J-lens does leave out things that are there, and this no longer rests on a key with a gap in it.
+- **In GPT-2 and Qwen2.5 1.5B the fair lens beats the J-lens at all 10 depths** by this key: by 9 to 18 points and by 8 to 23. In GPT-2 the lead stays without the general habit and with ordinary words only. The fair lens reads the same state with the same kind of table. So in these two models the J-lens does leave out things that are there, and this no longer rests on a key with a gap in it.
+- **In Qwen3 4B it only works early.** It is 13 and 6 points ahead at the first two depths and level at the other three. On kinds of text it never saw, it falls 9 to 10 points behind there. It was fitted on 10,000 removals instead of 20,000, for states more than three times as long as GPT-2's. More removals might fix this, but that wasn't tried.
 - In GPT-2 it also beats the J-lens when a thought is swapped for another text's thought (5 to 11 points) and when only one concept is taken out (1 to 11 points).
 - It was fitted on words 9 to 23 after the slot. On the 15 nearer words of the main test in GPT-2, it is 4 to 9 points ahead up to block 6, 3 points behind after block 8 and level after block 10.
-- **The catch:** in Qwen2.5 1.5B, naming words similar to the removed one beats every lens from block 16 on. One reason is that a word makes itself more likely later in the text. In GPT-2 the removed word is among the top 5% in about 80% of the texts from block 6 on.
+- **The catch:** naming words similar to the removed one, without any lens, beats every lens here from block 16 on in Qwen2.5 1.5B and at the first four depths in Qwen3 4B. One reason is that a word makes itself more likely later in the text. In GPT-2 the removed word is among the top 5% in about 80% of the texts from block 6 on.
 
 **How do other words cover?** Mostly through attention, in three of the four models. Later words share out a fixed amount of attention, so when one word is blanked, the others get more of it. With all attention patterns frozen, the J-lens gets 4 to 12 points more right words in GPT-2, 2 to 15 in Qwen2.5 1.5B and 4 to 12 in Llama 3.1 8B. In Llama the removal lens's lead then all but disappears: between -4 and +4 points, instead of +13 to +27. Qwen3 4B is the exception. There, freezing attention changes the J-lens's score by 1 point or less at four of five depths, so something else must cover.
 
@@ -209,6 +216,7 @@ In the three bigger models neither sign is strong enough. The third where the le
 | 25 | In Qwen2.5 1.5B the fair lens beats the J-lens by the fairer key at all five depths, and the removal lens at the first three | Held, by 8 to 23 points over the J-lens |
 | 26 | With attention frozen, the J-lens gains 3 points or more at most depths in each bigger model | Held in Qwen2.5 1.5B and Llama 3.1 8B, **failed** in Qwen3 4B |
 | 27 | In Qwen3 4B, full numbers raise both lenses' scores at the last two depths, and the removal lens stays ahead at all five | **Partly**: it stays ahead at all five, but the scores hardly move |
+| 28 | In Qwen3 4B a fair lens beats the J-lens by the fairer key at all five depths and the old removal lens at the first four, but at most depths not a guess without a lens | **Failed**: ahead of the J-lens at the first two depths only. It never beats the guess |
 
 ## What went wrong on the way
 
@@ -227,7 +235,7 @@ In the three bigger models neither sign is strong enough. The third where the le
 - One position in short pieces of text, and effects on the next 15 words. One extra test used another position and the next 90 words.
 - The removal lens predicts what a thought does in its own sentence. That is not the same as showing everything the model has in mind.
 - The removal lens is harder to read. In the bigger models, 35% to 58% of its words are whole words at all but one depth. The rest are commas, blank lines and word fragments. They really do change, but they tell a person little. For the J-lens it is 61% to 88% from the second depth on.
-- The fair lens was only tried in GPT-2 and Qwen2.5 1.5B. In the two bigger models it is open whether a lens can beat the J-lens at the depths where the removal lens no longer does.
+- At the middle depth of Qwen3 4B and at four of five depths in Llama 3.1 8B, no lens tested here beats the J-lens by the fairer key. A fair lens for Llama wasn't fitted.
 - Words that could cover are found by how similar their thoughts are, 4 per text. Ideas can be shared in ways this doesn't catch.
 - "Right" depends on the 5% cut-off and on using only words that appear in the test texts. Other cut-offs gave the same order in the two models where they were tried.
 - The lenses of the three bigger models were fitted once. In GPT-2, a second fit on the same texts gave the same numbers to within 0.1 points, and two fits on other texts stayed within 0.7 points.

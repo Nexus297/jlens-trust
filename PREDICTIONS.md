@@ -84,7 +84,7 @@ Two things came up. First, the two bigger models had been run with bfloat16 numb
 
 28. **A third fair lens.** In Qwen3-4B, a fair lens fitted on 10,000 fairer removals (half as many as before) beats the J-lens by the fairer key at all five depths, and beats the old removal lens at the first four. At most depths it does not beat naming similar words without a lens.
 
-## Where predictions 13 to 27 ended up, written on 1 January 2027 at about 12:10 am IST
+## Where predictions 13 to 28 ended up, written on 1 January 2027 at about 12:40 am IST
 
 | | Outcome |
 |---|---|
@@ -99,5 +99,6 @@ Two things came up. First, the two bigger models had been run with bfloat16 numb
 | 25 | Held in Qwen2.5-1.5B |
 | 26 | Held in Qwen2.5-1.5B and Llama 3.1 8B, failed in Qwen3-4B |
 | 27 | Partly. The removal lens stays ahead at all five depths, but exact numbers hardly change the scores: by 1.6 points at most |
+| 28 | Failed. The fair lens is ahead of the J-lens at the first two depths only, and level at the other three. It beats the old removal lens at three of the first four. It never beats naming similar words, as expected |
 
-So 6 of the 15 held, 4 held in part and 5 failed. Most guesses about *why* were wrong.
+So 6 of the 16 held, 4 held in part and 6 failed. Most guesses about *why* were wrong.
