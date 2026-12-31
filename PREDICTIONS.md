@@ -58,3 +58,10 @@ A better question about circuits is **how** the look-alikes cover for a removed 
 
 20. **Attention is not the main reason.** In GPT-2, with the attention patterns kept, the J-lens gains less than half of what it gains from removing 4 look-alikes, on average over the first four depths.
 21. **Bigger models.** In Qwen2.5-1.5B, Qwen3-4B and Llama 3.1 8B (as far as there is time to run them) the J-lens also gains at least 2 points from removing 4 look-alikes, compared with the control, at most depths. The removal lens's lead gets smaller at most depths, but stays above zero at most depths.
+
+## Added on 31 December 2026 at about 9:41 pm IST, before step 15
+
+First rounds of steps 11 and 12 on GPT-2 (700 texts) are in. With the look-alikes gone, and also for single concepts, the removal lens's early lead mostly disappears. But the removal lens learned from removals with everything else left in place, so it was never shown what a thought does once its backups are gone. Step 15 fits a second lens on exactly that, the *fair lens*: 20,000 texts, 4 look-alikes blanked first, then the thought.
+
+22. **A better reading of the same state exists, also by the fairer key.** In GPT-2, with the look-alikes gone, the fair lens gets more right words than the J-lens at all five depths.
+23. **It also reads single concepts better.** Although it never saw a single concept being removed, the fair lens gets more right words than the J-lens for single concepts at three or more of the five depths in GPT-2.

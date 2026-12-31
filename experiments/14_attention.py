@@ -10,8 +10,8 @@ Usage: python experiments/14_attention.py MODEL FOLDER STEM LENSFILE OUT [half] 
 import json, os, sys, time
 import torch
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from transformers.masking_utils import ALL_MASK_ATTENTION_FUNCTIONS
-from transformers.modeling_utils import ALL_ATTENTION_FUNCTIONS
+from transformers.masking_utils import AttentionMaskInterface, eager_mask
+from transformers.modeling_utils import AttentionInterface
 from lenskit.lens import published, read
 from lenskit.model import Model
 from lenskit.rest import average_states, rest, states, with_blanks
@@ -39,13 +39,14 @@ def attention(module, query, key, value, mask, scaling=None, dropout=0.0, **kw):
         pattern = pattern.softmax(-1, dtype=torch.float32).to(value.dtype)
         if mode["now"] == "store": memory[module.layer_idx] = pattern
     return (pattern @ value).transpose(1, 2).contiguous(), pattern
-ALL_ATTENTION_FUNCTIONS["written out"] = attention
-ALL_MASK_ATTENTION_FUNCTIONS["written out"] = ALL_MASK_ATTENTION_FUNCTIONS["eager"]
+AttentionInterface.register("written out", attention)
+AttentionMaskInterface.register("written out", eager_mask)
 
 model = Model(name, device, torch.bfloat16 if "half" in sys.argv else torch.float32)
 check = pieces(model.tok, TEST["news"], LENGTH, 8, seed=61); before = states(model, check, [0])[1]
 model.lm.set_attn_implementation("written out"); after = states(model, check, [0])[1]
-say("written-out attention gives the same result as the usual one, up to", round(((before - after).abs().mean() / before.abs().mean()).item(), 5))
+gap = ((before - after).abs().mean() / before.abs().mean()).item()
+say("written-out attention gives the same result as the usual one, up to", round(gap, 5)); assert gap < 0.02
 vocab = common_words(model.tok, model.word_rows.shape[0]).to(device)
 rows = model.word_rows[vocab].float(); rows = rows - rows.mean(0); CUT = int(0.05 * len(vocab))
 def words(final): return final @ rows.T
