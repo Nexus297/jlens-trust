@@ -65,3 +65,11 @@ First rounds of steps 11 and 12 on GPT-2 (700 texts) are in. With the look-alike
 
 22. **A better reading of the same state exists, also by the fairer key.** In GPT-2, with the look-alikes gone, the fair lens gets more right words than the J-lens at all five depths.
 23. **It also reads single concepts better.** Although it never saw a single concept being removed, the fair lens gets more right words than the J-lens for single concepts at three or more of the five depths in GPT-2.
+
+## Added on 31 December 2026 at about 10:25 pm IST, after steps 11 to 16 on GPT-2 and step 11 on Qwen2.5-1.5B
+
+Where the earlier ones stand: 14 and 22 and 23 held. 13 held at two of the first three depths. 15, 16, 17, 18, 19 and 20 failed, at least in part. In Qwen2.5-1.5B, removing the look-alikes even puts the J-lens ahead of the removal lens at the first three depths. In GPT-2 the fair lens beats the J-lens by every key tried so far, also after the general habit is taken away.
+
+24. **Swaps.** In GPT-2, when the state is swapped for another text's state and nothing else is touched, the fair lens beats the J-lens at all five depths, although it was fitted on something else.
+25. **Bigger model, fair lens.** In the bigger model that gets a fair lens (Qwen2.5-1.5B if time is short), the fair lens beats the J-lens by the fairer key at all five depths, and beats the old removal lens at the first three.
+26. **Bigger models, attention.** With attention patterns kept as they were, the J-lens gains at least 3 points at most depths in each bigger model that is tested.

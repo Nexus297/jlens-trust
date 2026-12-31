@@ -6,22 +6,22 @@ blanked, later words may simply look more at the others. To test this, remove th
   kept      = every attention pattern stays as it was in the untouched run, so nobody can look elsewhere
 
 If moving attention is what covers for the word, its own words should come out much more clearly with the patterns kept.
-Usage: python experiments/14_attention.py MODEL FOLDER STEM LENSFILE OUT [half] [n=300]"""
+Usage: python experiments/14_attention.py MODEL FOLDER STEM LENSFILE OUT [half] [n=300] [blanks=FILE]"""
 import json, os, sys, time
 import torch
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from transformers.masking_utils import AttentionMaskInterface, eager_mask
 from transformers.modeling_utils import AttentionInterface
+from lenskit.backup import FAR, LENGTH, LOOK_ALIKES, SLOT, alike_first, blanks
 from lenskit.lens import published, read
 from lenskit.model import Model
-from lenskit.rest import average_states, rest, states, with_blanks
+from lenskit.rest import rest, states, with_blanks
 from lenskit.score import match
-from lenskit.text import TEST, common_words, mixed, pieces
+from lenskit.text import TEST, common_words, pieces
 
 name, folder, stem, lensfile, out = sys.argv[1:6]
 option = dict(a.split("=") for a in sys.argv[6:] if "=" in a); N = int(option.get("n", 300))
-SLOT, LENGTH, BATCH, K = 16, 40, 50, 4
-AROUND, FAR = [i for i in range(1, 25) if i != SLOT], slice(25, 40)
+BATCH = 50
 device = "cuda" if torch.cuda.is_available() else "cpu"
 torch.backends.cuda.matmul.allow_tf32 = True
 start = time.time()
@@ -53,8 +53,7 @@ def words(final): return final @ rows.T
 saved = torch.load(lensfile, weights_only=True); blocks = sorted(saved["blank"])
 J = published("J-lens", folder, stem); J = {b: J[b].float().to(device) for b in blocks}
 M = {b: saved["tables"]["removal: later"][b].float().to(device) for b in blocks}
-blank, spread = average_states(model, mixed(model.tok, LENGTH, 4000, seed=9), blocks, BATCH)
-for b in blocks: blank[b][SLOT] = saved["blank"][b].float().to(device)
+blank, spread = blanks(model, saved["blank"], BATCH, option.get("blanks"))
 say("loaded", name)
 
 keep = {}
@@ -69,11 +68,10 @@ for kind in TEST:
         ids = texts[i:i + BATCH]; n = len(ids); slot = torch.full((n, 1), SLOT, device=device)
         mode["now"] = "store"; kept, final = states(model, ids, blocks); normal = final[:, FAR].mean(1)
         for b in blocks:
-            h = kept[b]; thought = (h - blank[b])[:, :25] / spread[b][1:25].mean(0)
+            h = kept[b]
             claims = {"J-lens": words(read(model, J[b], h[:, SLOT], blank[b][SLOT], True)), "removal lens": words(read(model, M[b], h[:, SLOT], blank[b][SLOT], False)),
                       "similar words": words(model.word_rows[ids[:, SLOT].to(device)].float())}
-            u = thought / thought.norm(dim=-1, keepdim=True); alike = (u[:, AROUND] * u[:, SLOT, None]).sum(-1)
-            order = torch.tensor(AROUND, device=device)[alike.argsort(-1, descending=True)][:, :K]
+            order = alike_first(h, blank[b], spread[b])[:, :LOOK_ALIKES]
             def after_blanking(places, how):
                 mode["now"] = how; return rest(model, b, with_blanks(h, blank[b], places))[:, FAR].mean(1)
             both = torch.cat([order, slot], 1)

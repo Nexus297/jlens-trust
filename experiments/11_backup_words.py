@@ -8,22 +8,21 @@ For each text and depth, pick a few other words, blank them, and ask what the th
   best backup gone  = the one word that covers most for the slot was blanked first, found by trying them all ("search")
 
 The words can stand before or after the slot, so effects are measured further on, on 15 words that are never blanked.
-Usage: python experiments/11_backup_words.py MODEL FOLDER STEM LENSFILE OUT [half] [search] [n=300] [k=1,2,4,8]"""
+Usage: python experiments/11_backup_words.py MODEL FOLDER STEM LENSFILE OUT [half] [search] [n=300] [k=1,2,4,8] [blanks=FILE]"""
 import json, os, sys, time
 import torch
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from lenskit.backup import AROUND, FAR, LENGTH, SLOT, alike_first, blanks
 from lenskit.lens import published, read
 from lenskit.model import Model
-from lenskit.rest import average_states, rest, states, with_blanks
-from lenskit.score import match, unit
-from lenskit.text import TEST, common_words, mixed, pieces
+from lenskit.rest import rest, states, with_blanks
+from lenskit.score import match
+from lenskit.text import TEST, common_words, pieces
 
 name, folder, stem, lensfile, out = sys.argv[1:6]
 option = dict(a.split("=") for a in sys.argv[6:] if "=" in a)
 N, KS = int(option.get("n", 300)), [int(k) for k in option.get("k", "1,2,4,8").split(",")]
-SLOT, LENGTH, BATCH = 16, 40, 50
-AROUND = [i for i in range(1, 25) if i != SLOT]        # words that may be blanked: 15 before the slot and 8 after it
-NEAR, FAR = slice(17, 32), slice(25, 40)               # NEAR = the 15 later words of steps 1 to 10, FAR = 15 words after all blanked ones
+BATCH, NEAR = 50, slice(17, 32)                         # NEAR = the 15 later words of steps 1 to 10. FAR = 15 words after all blanked ones
 device = "cuda" if torch.cuda.is_available() else "cpu"
 torch.backends.cuda.matmul.allow_tf32 = True
 start = time.time()
@@ -38,9 +37,7 @@ def words(final): return final @ rows.T
 saved = torch.load(lensfile, weights_only=True); blocks = sorted(saved["blank"])
 J = published("J-lens", folder, stem); J = {b: J[b].float().to(device) for b in blocks}
 M = {b: saved["tables"]["removal: later"][b].float().to(device) for b in blocks}
-blank, spread = average_states(model, mixed(model.tok, LENGTH, 4000, seed=9), blocks, BATCH)
-for b in blocks:
-    blank[b][SLOT] = saved["blank"][b].float().to(device)                              # the slot keeps the blank its lens was fitted with
+blank, spread = blanks(model, saved["blank"], BATCH, option.get("blanks"))
 say("loaded", name, "|", len(vocab), "words, top 5% =", CUT)
 
 keep, info = {}, {}
@@ -63,7 +60,7 @@ for kind in TEST:
         kept, final = states(model, ids, blocks)
         normal = final[:, FAR].mean(1)
         for b in blocks:
-            h = kept[b]; thought = (h - blank[b])[:, :25] / spread[b][1:25].mean(0)      # every number on the same scale, so a few loud ones don't decide
+            h = kept[b]
             claims = {"J-lens": words(read(model, J[b], h[:, SLOT], blank[b][SLOT], True)),
                       "removal lens": words(read(model, M[b], h[:, SLOT], blank[b][SLOT], False)),
                       "similar words": words(model.word_rows[ids[:, SLOT].to(device)].float())}
@@ -72,11 +69,10 @@ for kind in TEST:
             grade(kind, b, "alone, near", claims, final[:, NEAR].mean(1) - f[:, NEAR].mean(1))
             grade(kind, b, "alone", claims, normal - f[:, FAR].mean(1))
             alone = (normal - f[:, FAR].mean(1))
-            u = thought / thought.norm(dim=-1, keepdim=True); alike = (u[:, AROUND] * u[:, SLOT, None]).sum(-1)
-            order = torch.tensor(AROUND, device=device)[alike.argsort(-1, descending=True)]          # most alike first
+            order = alike_first(h, blank[b], spread[b])
             shuffle = torch.rand(n, len(AROUND) - 8, generator=torch.Generator().manual_seed(i)).argsort(-1).to(device)
             groups = {"look-alikes": order[:, :8], "others": order[:, 8:].gather(1, shuffle)}
-            info.setdefault((kind, b + 1), []).append(torch.cat([order[:, :8].float(), alike.sort(-1, descending=True).values[:, :8]], 1).cpu())
+            info.setdefault((kind, b + 1), []).append(order[:, :8].cpu())
             for label, places in groups.items():
                 for k in KS:
                     without = after_blanking(places[:, :k])[:, FAR].mean(1)
