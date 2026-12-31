@@ -85,13 +85,13 @@ for kind in TEST:
                     grade(kind, b, f"{label} and slot, {k}", claims, normal - both)                 # what all of them do together
                     grade(kind, b, f"{label} only, {k}", claims, normal - without)                  # what they do without the slot
             if "search" in sys.argv:
-                best, size = torch.zeros(n, normal.shape[1], device=device), torch.zeros(n, device=device)
+                best, size, where = torch.zeros(n, normal.shape[1], device=device), torch.zeros(n, device=device), torch.zeros(n, device=device)
                 for place in AROUND:
                     one = torch.full((n, 1), place, device=device)
                     change = after_blanking(one)[:, FAR].mean(1) - after_blanking(torch.cat([one, slot], 1))[:, FAR].mean(1)
                     s = words(change).std(-1); better = s > size
-                    best[better], size[better] = change[better], s[better]
-                grade(kind, b, "best backup gone", claims, best)
+                    best[better], size[better], where[better] = change[better], s[better], float(place)
+                grade(kind, b, "best backup gone", claims, best); info.setdefault((kind, b + 1, "best backup"), []).append(where.cpu())
     say("done", kind)
 
 keep = {k: {q: torch.cat(v, -1 if v[0].dim() == 2 and "places" not in q else 0) for q, v in row.items()} for k, row in keep.items()}
