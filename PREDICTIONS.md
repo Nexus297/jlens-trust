@@ -35,3 +35,17 @@ GPT-2 showed that the removal lens carries over from removing a thought to swapp
 In the first readings from Qwen3-4B, the removal lens often names commas and dashes. In GPT-2 its gain hardly shrinks when only ordinary words count (four letters or more, without the 100 most common ones). The bigger models had not been tested on this yet.
 
 12. Ordinary words only: the removal lens still beats the J-lens at most depths in each of the three bigger models, with a smaller gain than for all words.
+
+## Added on 31 December 2026 at about 9:05 pm IST, before steps 11 to 13
+
+Tejas asked whether an idea can sit in several words at once, so that taking out one of them shows too little. That is a doubt about the answer key itself. Before writing this, only two sentences had been looked at, both in GPT-2. In "... when I heard a loud noise, and I saw ...", blanking "heard", "loud" and "noise" together did about three times as much to "screaming" as the three did one by one. And late in the model, some of the words the J-lens names ("Paris", "hear", "sound") were pushed down and not up. No averages over many texts existed.
+
+Words used below. *Look-alikes*: the other words whose thoughts look most like the one in the slot. *Control*: as many other words that don't look like it. *Pushed down*: among the 5% whose scores fall most because of the thought (chance: 5%).
+
+13. **Backups exist.** In GPT-2, a thought's own effect on later words is bigger once 4 look-alikes are blanked than once 4 other words are blanked, at the first three depths.
+14. **They hide right words of the J-lens.** With the 4 look-alikes gone, the J-lens gets at least 2 points more right words than in the control, at most depths in GPT-2.
+15. **The main result survives, but smaller.** With the 4 look-alikes gone, the removal lens still beats the J-lens at all five depths in GPT-2, by less than when the thought is removed alone.
+16. **Single concepts.** In GPT-2, when only the strongest feature of a sparse autoencoder is taken out of the slot, both lenses get fewer right words than for the whole thought, and the removal lens is still ahead at the first three depths.
+17. **Concepts are shared.** That feature is also active in at least one of the 23 words around the slot in more than half of the texts. In those texts, taking it out everywhere does at least 1.5 times as much as taking it out of the slot only.
+18. **Wrong words are not random misses.** After block 10 in GPT-2, at least 20% of the J-lens's wrong words are pushed down.
+19. **A known circuit is behind it.** GPT-2 has two heads that are known to push down words that already appeared (heads 10.7 and 11.10, counting from 0). With only these two kept from reacting to the removal, the J-lens names at least a third fewer pushed-down words after block 10, and no other pair of single heads from these two blocks does as much.
