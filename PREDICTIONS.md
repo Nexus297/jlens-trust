@@ -80,6 +80,10 @@ Two things came up. First, the two bigger models had been run with bfloat16 numb
 
 27. **Rounding.** In Qwen3-4B, with exact numbers, both lenses get more right words than with bfloat16 at the last two depths, and the removal lens is still ahead at all five depths in the main test.
 
+## Added on 1 January 2027 at about 12:25 am IST, while a fair lens for Qwen3-4B was being fitted and before any of its scores
+
+28. **A third fair lens.** In Qwen3-4B, a fair lens fitted on 10,000 fairer removals (half as many as before) beats the J-lens by the fairer key at all five depths, and beats the old removal lens at the first four. At most depths it does not beat naming similar words without a lens.
+
 ## Where predictions 13 to 27 ended up, written on 1 January 2027 at about 12:10 am IST
 
 | | Outcome |
