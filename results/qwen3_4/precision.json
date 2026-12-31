@@ -1,0 +1,92 @@
+{
+ "model": "Qwen/Qwen3-4B",
+ "texts": 140,
+ "compared with": "fp32",
+ "blocks": {
+  "8": {
+   "fp32": {
+    "match of the key with the best one": 1.0,
+    "right words, J-lens": 0.3092857003211975,
+    "right words, removal lens": 0.47857141494750977
+   },
+   "fp16": {
+    "match of the key with the best one": 0.9998480677604675,
+    "right words, J-lens": 0.3100000023841858,
+    "right words, removal lens": 0.47785714268684387
+   },
+   "bf16": {
+    "match of the key with the best one": 0.9945840239524841,
+    "right words, J-lens": 0.31285715103149414,
+    "right words, removal lens": 0.47785714268684387
+   }
+  },
+  "13": {
+   "fp32": {
+    "match of the key with the best one": 1.0,
+    "right words, J-lens": 0.2564285695552826,
+    "right words, removal lens": 0.4657142758369446
+   },
+   "fp16": {
+    "match of the key with the best one": 0.999821662902832,
+    "right words, J-lens": 0.25785714387893677,
+    "right words, removal lens": 0.46714285016059875
+   },
+   "bf16": {
+    "match of the key with the best one": 0.9935775995254517,
+    "right words, J-lens": 0.25357142090797424,
+    "right words, removal lens": 0.45642855763435364
+   }
+  },
+  "19": {
+   "fp32": {
+    "match of the key with the best one": 1.0,
+    "right words, J-lens": 0.37214285135269165,
+    "right words, removal lens": 0.5014285445213318
+   },
+   "fp16": {
+    "match of the key with the best one": 0.9997667670249939,
+    "right words, J-lens": 0.3692857027053833,
+    "right words, removal lens": 0.5007143020629883
+   },
+   "bf16": {
+    "match of the key with the best one": 0.9919369220733643,
+    "right words, J-lens": 0.3692857027053833,
+    "right words, removal lens": 0.49785715341567993
+   }
+  },
+  "25": {
+   "fp32": {
+    "match of the key with the best one": 1.0,
+    "right words, J-lens": 0.5735714435577393,
+    "right words, removal lens": 0.7171428799629211
+   },
+   "fp16": {
+    "match of the key with the best one": 0.9997075796127319,
+    "right words, J-lens": 0.5714285969734192,
+    "right words, removal lens": 0.7164285778999329
+   },
+   "bf16": {
+    "match of the key with the best one": 0.9910441637039185,
+    "right words, J-lens": 0.5649999976158142,
+    "right words, removal lens": 0.7200000286102295
+   }
+  },
+  "31": {
+   "fp32": {
+    "match of the key with the best one": 1.0,
+    "right words, J-lens": 0.7314285635948181,
+    "right words, removal lens": 0.7607142925262451
+   },
+   "fp16": {
+    "match of the key with the best one": 0.9993181228637695,
+    "right words, J-lens": 0.7300000190734863,
+    "right words, removal lens": 0.758571445941925
+   },
+   "bf16": {
+    "match of the key with the best one": 0.9872947931289673,
+    "right words, J-lens": 0.7149999737739563,
+    "right words, removal lens": 0.7549999952316284
+   }
+  }
+ }
+}

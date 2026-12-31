@@ -51,8 +51,9 @@ vocab = common_words(model.tok, model.word_rows.shape[0]).to(device)
 rows = model.rows_of(vocab); rows = rows - rows.mean(0); CUT = int(0.05 * len(vocab))
 def words(final): return final @ rows.T
 saved = torch.load(lensfile, weights_only=True); blocks = sorted(saved["blank"])
-J = published("J-lens", folder, stem); J = {b: J[b].float().to(device) for b in blocks}
-M = {b: saved["tables"]["removal: later"][b].float().to(device) for b in blocks}
+home = "cpu" if "tight" in sys.argv else device               # where the lens tables wait
+J = published("J-lens", folder, stem); J = {b: J[b].float().to(home) for b in blocks}
+M = {b: saved["tables"]["removal: later"][b].float().to(home) for b in blocks}
 blank, spread = blanks(model, saved["blank"], BATCH, option.get("blanks"))
 say("loaded", name)
 
@@ -69,7 +70,7 @@ for kind in TEST:
         mode["now"] = "store"; kept, final = states(model, ids, blocks); normal = final[:, FAR].mean(1)
         for b in blocks:
             h = kept[b]
-            claims = {"J-lens": words(read(model, J[b], h[:, SLOT], blank[b][SLOT], True)), "removal lens": words(read(model, M[b], h[:, SLOT], blank[b][SLOT], False)),
+            claims = {"J-lens": words(read(model, J[b].to(device), h[:, SLOT], blank[b][SLOT], True)), "removal lens": words(read(model, M[b].to(device), h[:, SLOT], blank[b][SLOT], False)),
                       "similar words": words(model.rows_of(ids[:, SLOT]))}
             order = alike_first(h, blank[b], spread[b])[:, :LOOK_ALIKES]
             def after_blanking(places, how):
