@@ -103,7 +103,7 @@ So the test was repeated with a fairer answer key. First, the 4 words whose thou
 
 - **The J-lens had been graded too harshly.** Once the look-alikes are gone, it gets 2 to 11 points more right words than in the control at 15 of 20 depths. It gains most in Llama 3.1 8B. In Qwen3 4B after block 8 it loses 7 points.
 - **The removal lens's lead mostly shrinks.** By the usual key it is ahead at all 20 depths. By the fairer key it is clearly ahead at 10, too close to call at 3 and behind at 7. All 7 are among the first three depths of a model. At the last depth it stays 8 to 20 points ahead in all four.
-- **Sometimes any blank will do.** In Qwen2.5 1.5B after block 6 and Llama 3.1 8B after block 7, blanking 4 unrelated words already wipes out the lead. There, the removal lens had mostly learned how the model reacts to a blank as such.
+- **Sometimes any blank will do.** In Qwen2.5 1.5B after block 6 and Llama 3.1 8B after block 7, blanking 4 unrelated words already takes away nearly all of the lead. There, it seems to come from how the model reacts to any blank at all.
 - **A guess without a lens is hard to beat this far from the slot.** By the fairer key, naming words similar to the removed one does clearly better than the J-lens at 14 of 20 depths, and better than the removal lens at 13.
 
 **A better lens still exists.** The removal lens learned from removals in which other words could cover, so it never saw what a thought does without that cover. A second lens, the **fair lens**, was fitted on 20,000 fairer removals. A twin with the same texts and the usual removals shows what the fairer training adds.
@@ -117,14 +117,14 @@ Right words out of ten by the fairer key, average of seven kinds of text:
 | J-lens | 43% | 52% | 61% | 64% | 63% |
 | Removal lens | 41% | 54% | 64% | 73% | 82% |
 | Twin: new texts, usual removals | 48% | 61% | 70% | 74% | 80% |
-| Fair lens: same texts, fairer removals | **61%** | **68%** | **72%** | **73%** | **78%** |
+| Fair lens: same texts, fairer removals | 61% | 68% | 72% | 73% | 78% |
 | Lead of the fair lens over the J-lens on unseen kinds, in points | +19 (17 to 20) | +13 (11 to 14) | +7 (6 to 8) | +7 (5 to 9) | +13 (11 to 15) |
 | **Qwen2.5 1.5B**, after block | **6** | **11** | **16** | **21** | **25** |
 | No lens: words similar to the word itself | 44% | 44% | 54% | 54% | 51% |
 | J-lens | 25% | 31% | 42% | 24% | 15% |
 | Removal lens | 17% | 18% | 35% | 39% | 29% |
 | Twin: new texts, usual removals | 20% | 17% | 43% | 45% | 30% |
-| Fair lens: same texts, fairer removals | **47%** | **46%** | **50%** | **47%** | **28%** |
+| Fair lens: same texts, fairer removals | 47% | 46% | 50% | 47% | 28% |
 | Lead of the fair lens over the J-lens on unseen kinds, in points | +21 (19 to 24) | +13 (11 to 15) | +5 (3 to 7) | +20 (18 to 23) | +13 (11 to 15) |
 
 - By this key the fair lens beats the J-lens at all 10 depths: by 9 to 18 points in GPT-2 and 8 to 23 in Qwen2.5 1.5B. Its lead in GPT-2 stays without the general habit and with ordinary words only.
@@ -217,7 +217,7 @@ In the three bigger models neither sign is strong enough. The third where the le
 - The first removal lens was fitted on Wikipedia only. Its gain vanished on stories and code. Fitting on mixed text fixed that.
 - Two signs for spotting good readings worked in GPT-2 and then failed in the bigger models.
 - The first headline was "the removal lens is better". The later checks showed that this is only half of the story: part of its lead is a general habit, and it misses the hidden steps.
-- The answer key itself had a gap. Other words can cover for the removed one, which made the J-lens look worse than it is, and part of the removal lens's early lead came from that.
+- The answer key itself had a gap. Other words can cover for the removed one, which made the J-lens look worse than it is, and part of the removal lens's lead came from that.
 - The first explanation for the J-lens's wrong words was a known circuit that pushes down words that already appeared. It isn't: only about 1% of the wrong words are pushed down after block 10 in GPT-2.
 - The two biggest models were run with rounded numbers (bfloat16) to save space, and this project measures small changes. In Qwen2.5 1.5B such rounding would have spoiled the key late in the model, but that model was run with full numbers. Repeating the main test on Qwen3 4B with full numbers moved no score by more than 2 points. In Llama 3.1 8B, a repeat with finer 16-bit numbers on 700 other texts came out up to 3 points higher for both lenses, in the same order.
 - Several runs ran out of memory and were repeated after a fix.

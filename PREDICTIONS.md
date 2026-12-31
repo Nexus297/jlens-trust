@@ -79,3 +79,21 @@ Where the earlier ones stand: 13, 14, 22 and 23 held, 13 only just at the first 
 Two things came up. First, the two bigger models had been run with bfloat16 numbers to save space. In Qwen2.5-1.5B, a check on 8 texts showed that these are too coarse late in the model: the measured effect of a removal matched the exact one with 0.99, 0.96, 0.88, 0.77 and 0.76 at the five depths. The other 16-bit kind (float16) stayed at 0.99 or more. So the new tests on Qwen3-4B and Llama 3.1 8B use float16, and step 17 checks how much the old results of these two models suffered. Second, float16 is also about 8 times faster on the small GPU used tonight, so Llama 3.1 8B can take part after all.
 
 27. **Rounding.** In Qwen3-4B, with exact numbers, both lenses get more right words than with bfloat16 at the last two depths, and the removal lens is still ahead at all five depths in the main test.
+
+## Where predictions 13 to 27 ended up, written on 1 January 2027 at about 12:10 am IST
+
+| | Outcome |
+|---|---|
+| 13, 14 | Held in GPT-2, 13 only just at the first depth |
+| 15 | Failed after block 2, held at the other four depths |
+| 16 | Partly. Both lenses get fewer right words for single concepts, but the removal lens is only clearly ahead at the third depth |
+| 17 | Failed: 24% to 41% of the texts instead of more than half, and 1.3 to 1.8 times instead of 1.5 or more |
+| 18, 19 | Failed. Hardly any wrong words are pushed down, so the known circuit has little to explain |
+| 20 | Failed. In GPT-2, attention is the main way other words cover |
+| 21 | Partly. The J-lens gains at most depths in all three bigger models and the lead shrinks, but it stays above zero at most depths only in Qwen3-4B |
+| 22, 23, 24 | Held |
+| 25 | Held in Qwen2.5-1.5B |
+| 26 | Held in Qwen2.5-1.5B and Llama 3.1 8B, failed in Qwen3-4B |
+| 27 | Partly. The removal lens stays ahead at all five depths, but exact numbers hardly change the scores: by 1.6 points at most |
+
+So 6 of the 15 held, 4 held in part and 5 failed. Most guesses about *why* were wrong.
