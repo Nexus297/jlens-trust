@@ -117,4 +117,21 @@ ax.set_ylim(0, 1)
 ax.set_ylabel("match between two sentences")
 ax.legend(frameon=False, loc="upper left", fontsize=9)
 save(fig, "steadiness")
+# 5. How far ahead of the J-lens is the removal lens, once the words that could cover for the removed one are gone?
+fig, axes = plt.subplots(1, len(folders), figsize=(3.1 * len(folders) + 0.6, 3.9), sharey=True, squeeze=False)
+for ax, folder in zip(axes[0], folders):
+    if not os.path.exists(f"{folder}/backup_words.pt"): ax.set_visible(False); continue
+    right = torch.load(f"{folder}/backup_words.pt", weights_only=True)["right"]
+    kinds, blocks = sorted({k[0] for k in right}), sorted({k[1] for k in right})
+    def lead(right, key, lens):
+        return [10 * sum((right[(s, b, key, lens)].float() - right[(s, b, key, "J-lens")].float()).mean().item() for s in kinds) / len(kinds) for b in blocks]
+    line(ax, lead(right, "alone", "removal lens"), "#f9bd9d", "Removal lens, only the word removed", end=False)
+    line(ax, lead(right, "look-alikes gone, 4", "removal lens"), OURS, "Removal lens, similar words removed first", end=False)
+    if os.path.exists(f"{folder}/fair_scores.pt"):
+        line(ax, lead(torch.load(f"{folder}/fair_scores.pt", weights_only=True)["right"], "fair", "fair lens"), LOGIT, "Fair lens, similar words removed first", end=False)
+    finish(ax, folder, blocks)
+    ax.set_ylim(-20, 30); ax.axhline(0, color=INK, lw=1); ax.set_xlim(-0.3, len(blocks) - 0.7)
+axes[0][0].set_ylabel("points ahead of the J-lens")
+fig.legend(*axes[0][0].get_legend_handles_labels(), frameon=False, loc="lower center", ncols=3, fontsize=9.5, bbox_to_anchor=(0.5, -0.045))
+save(fig, "backup_words")
 print("drew figures for", ", ".join(TITLE.get(os.path.basename(f), f) for f in folders))

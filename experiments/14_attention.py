@@ -34,8 +34,8 @@ def attention(module, query, key, value, mask, scaling=None, dropout=0.0, **kw):
     if share > 1: key, value = key.repeat_interleave(share, 1), value.repeat_interleave(share, 1)
     if mode["now"] == "reuse": pattern = memory[module.layer_idx]
     else:
-        pattern = query @ key.transpose(-1, -2) * (query.shape[-1] ** -0.5 if scaling is None else scaling)
-        if mask is not None: pattern = pattern + mask[..., :key.shape[-2]]
+        pattern = query.float() @ key.float().transpose(-1, -2) * (query.shape[-1] ** -0.5 if scaling is None else scaling)     # 32-bit, or it can overflow
+        if mask is not None: pattern = pattern.masked_fill(mask[..., :key.shape[-2]] < 0, float("-inf"))
         pattern = pattern.softmax(-1, dtype=torch.float32).to(value.dtype)
         if mode["now"] == "store": memory[module.layer_idx] = pattern
     return (pattern @ value).transpose(1, 2).contiguous(), pattern
