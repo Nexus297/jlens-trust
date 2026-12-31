@@ -103,7 +103,7 @@ So the test was repeated with a fairer answer key. First, the 4 words whose thou
 
 - **The J-lens had been graded too harshly.** Once the look-alikes are gone, it gets 2 to 11 points more right words than in the control at 15 of 20 depths. It gains most in Llama 3.1 8B. In Qwen3 4B after block 8 it loses 7 points.
 - **The removal lens's lead mostly shrinks.** By the usual key it is ahead at all 20 depths. By the fairer key it is clearly ahead at 10, too close to call at 3 and behind at 7. All 7 are among the first three depths of a model. At the last depth it stays 8 to 20 points ahead in all four.
-- **Sometimes any blank will do.** In Qwen2.5 1.5B after block 6 and Llama 3.1 8B after block 7, blanking 4 unrelated words already takes away nearly all of the lead. There, it seems to come from how the model reacts to any blank at all.
+- **Sometimes any blank will do.** In Qwen2.5 1.5B after block 6 and Llama 3.1 8B after block 7, blanking 4 unrelated words already takes away nearly all of the lead. There, it seems to come from how the model reacts to any blank at all. In Llama, freezing attention shrinks the effect of such a removal to a tenth.
 - **A guess without a lens is hard to beat this far from the slot.** By the fairer key, naming words similar to the removed one does clearly better than the J-lens at 14 of 20 depths, and better than the removal lens at 13.
 
 **A better lens still exists.** The removal lens learned from removals in which other words could cover, so it never saw what a thought does without that cover. A second lens, the **fair lens**, was fitted on 20,000 fairer removals. A twin with the same texts and the usual removals shows what the fairer training adds.
@@ -263,6 +263,7 @@ In the three bigger models neither sign is strong enough. The third where the le
 | `experiments/6_cutoffs.py` to `10_ordinary_words.py` | the checks |
 | `experiments/11_backup_words.py` to `17_precision.py` | the tests of 31 December: covering words, single concepts, attention, the fair lens, rounding |
 | `experiments/summary.py`, `summary_backups.py`, `figures.py` | print every number and draw every chart used here |
+| `tests/check_fairer_key.py` | works out the fairer key a second time with separately written code. 144 of 144 readings agree |
 
 ```
 pip install -r requirements.txt
