@@ -49,3 +49,12 @@ Words used below. *Look-alikes*: the other words whose thoughts look most like t
 17. **Concepts are shared.** That feature is also active in at least one of the 23 words around the slot in more than half of the texts. In those texts, taking it out everywhere does at least 1.5 times as much as taking it out of the slot only.
 18. **Wrong words are not random misses.** After block 10 in GPT-2, at least 20% of the J-lens's wrong words are pushed down.
 19. **A known circuit is behind it.** GPT-2 has two heads that are known to push down words that already appeared (heads 10.7 and 11.10, counting from 0). With only these two kept from reacting to the removal, the J-lens names at least a third fewer pushed-down words after block 10, and no other pair of single heads from these two blocks does as much.
+
+## Added on 31 December 2026 at about 9:34 pm IST, after a first round of step 11 on GPT-2
+
+The first round (700 texts, GPT-2 only) showed that the J-lens does gain once the look-alikes are gone, by 5 to 7 points at the first four depths, and that the removal lens gains less. It also showed that hardly any of the J-lens's words are pushed down on average, so prediction 18 is about to fail and the circuit in prediction 19 has little to explain. The two sentences behind those two predictions were not typical.
+
+A better question about circuits is **how** the look-alikes cover for a removed word. Later words read earlier ones through attention, and attention is shared out: what one word loses, others gain. So the look-alikes may simply be read more once the word is gone. The test: remove the word as before, but keep every attention pattern as it was in the untouched run (step 14).
+
+20. **Attention is not the main reason.** In GPT-2, with the attention patterns kept, the J-lens gains less than half of what it gains from removing 4 look-alikes, on average over the first four depths.
+21. **Bigger models.** In Qwen2.5-1.5B, Qwen3-4B and Llama 3.1 8B (as far as there is time to run them) the J-lens also gains at least 2 points from removing 4 look-alikes, compared with the control, at most depths. The removal lens's lead gets smaller at most depths, but stays above zero at most depths.
