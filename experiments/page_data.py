@@ -10,6 +10,18 @@ def percent(x):
     return round(100 * x)
 
 
+def fairer(folder, blocks):
+    """Right words once the look-alike words are blanked first. Llama 3.1 8B has no fair lens, so its other lenses come from step 11."""
+    file, test = ("fair_scores", "fair") if os.path.exists(f"{folder}/fair_scores.pt") else ("backup_words", "look-alikes gone, 4")
+    right = torch.load(f"{folder}/{file}.pt", weights_only=True)["right"]      # right words out of ten, one number per text
+    kinds = sorted({key[0] for key in right})
+    lenses = {"Removal lens": "removal lens", "J-lens": "J-lens", "No lens": "similar words"}
+    if (kinds[0], blocks[0], test, "fair lens") in right:
+        lenses = {"Fair lens": "fair lens", **lenses}
+    return {name: [percent(sum(right[k, b, test, lens].float().mean().item() / 10 for k in kinds) / len(kinds)) for b in blocks]
+            for name, lens in lenses.items()}
+
+
 models = []
 for folder in sys.argv[2:]:
     key = os.path.basename(folder.rstrip("/"))
@@ -24,6 +36,7 @@ for folder in sys.argv[2:]:
                       "J-lens": [average(b, "later", "J-lens") for b in blocks]}
     plain = json.load(open(f"{folder}/ordinary_words.json"))["blocks"]
     model["later"]["No lens"] = [percent(plain[str(b)]["all words"]["the word itself"]) for b in blocks]
+    model["fairer"] = fairer(folder, blocks)
     model["nextWord"] = [average(b, "now", "J-lens") for b in blocks]
     trust = json.load(open(f"{folder}/trust.json"))["blocks"]
     model["agreement"] = [[percent(v) for v in trust[str(b)]["agreement"]["thirds"]] for b in blocks]
