@@ -140,7 +140,7 @@ Right words out of ten by the fairer key, average of seven kinds of text:
 - It was fitted on words 9 to 23 after the slot. On the 15 nearer words of the main test in GPT-2, it is 4 to 9 points ahead up to block 6, 3 points behind after block 8 and level after block 10.
 - **The catch:** naming words similar to the removed one, without any lens, beats every lens here from block 16 on in Qwen2.5 1.5B and at the first four depths in Qwen3 4B. One reason is that a word makes itself more likely later in the text. In GPT-2 the removed word is among the top 5% in about 80% of the texts from block 6 on.
 
-**How do other words cover?** Mostly through attention, in three of the four models. Later words share out a fixed amount of attention, so when one word is blanked, the others get more of it. With all attention patterns frozen, the J-lens gets 4 to 12 points more right words in GPT-2, 2 to 15 in Qwen2.5 1.5B and 4 to 12 in Llama 3.1 8B. In Llama the removal lens's lead then all but disappears: between -4 and +4 points, instead of +13 to +27. Qwen3 4B is the exception. There, freezing attention changes the J-lens's score by 1 point or less at four of five depths, so something else must cover.
+**How do other words cover?** Mostly through attention, in three of the four models. Later words share out a fixed amount of attention, so when one word is blanked, the others get more of it. The [GIM paper](https://arxiv.org/abs/2505.17630) describes this effect. With all attention patterns frozen, the J-lens gets 4 to 12 points more right words in GPT-2, 2 to 15 in Qwen2.5 1.5B and 4 to 12 in Llama 3.1 8B. In Llama the removal lens's lead then all but disappears: between -4 and +4 points, instead of +13 to +27. Qwen3 4B is the exception. There, freezing attention changes the J-lens's score by 1 point or less at four of five depths, so something else must cover.
 
 **Single concepts.** Taking out one concept, found with a [sparse autoencoder](https://huggingface.co/jbloom/GPT2-Small-SAEs-Reformatted), is a cleaner removal than taking out a whole word. In GPT-2 the removal lens is then level with the J-lens after blocks 2 and 4, and 2 to 9 points ahead later on. For the very next word, the usual list on a feature's page (which words its direction points at) does as well as the J-lens or better. For the 15 words after that, the J-lens gets 10 to 24 points more right words than that list.
 
@@ -156,7 +156,7 @@ The removal lens learned from one kind of change: the average state goes in. So 
 
 ## Why the J-lens misses
 
-The J-lens averages slopes over many texts, and each slope is measured with that text's own thought still in the slot. In GPT-2, what a small nudge does on top of another thought hardly agrees between two sentences: a match of 0.05 out of 1 after block 2, and 0.39 after block 10. A whole thought in an emptied slot is much steadier, at 0.25 and 0.74. An average can only keep what the sentences have in common, and early in the model that is very little. This was only measured in GPT-2.
+The J-lens averages slopes over many texts, and each slope is measured with that text's own thought still in the slot. In GPT-2, what a small nudge does on top of another thought hardly agrees between two sentences: a match of 0.05 out of 1 after block 2, and 0.39 after block 10. A whole thought in an emptied slot is much steadier, at 0.25 and 0.74. An average can only keep what the sentences have in common, and early in the model that is very little. This was only measured in GPT-2. [neuron-lens](https://github.com/stdlogits/neuron-lens/blob/main/docs/findings/reading-neurons.md) found the same for single neurons in Qwen3 8B: before layer 21, one neuron's effects in two texts hardly agree.
 
 ![How steady a thought's effect is from sentence to sentence](figures/steadiness.png)
 
@@ -236,21 +236,46 @@ In the three bigger models neither sign is strong enough. The third where the le
 - The removal lens predicts what a thought does in its own sentence. That is not the same as showing everything the model has in mind.
 - The removal lens is harder to read. In the bigger models, 35% to 58% of its words are whole words at all but one depth. The rest are commas, blank lines and word fragments. They really do change, but they tell a person little. For the J-lens it is 61% to 88% from the second depth on.
 - At the middle depth of Qwen3 4B and at four of five depths in Llama 3.1 8B, no lens tested here beats the J-lens by the fairer key. A fair lens for Llama wasn't fitted.
+- By the fairer key, only the J-lens and the lenses fitted here were compared. The logit lens, the tuned lens, the R-lens and the J++ lens were not, and could rank differently.
 - Words that could cover are found by how similar their thoughts are, 4 per text. Ideas can be shared in ways this doesn't catch.
 - "Right" depends on the 5% cut-off and on using only words that appear in the test texts. Other cut-offs gave the same order in the two models where they were tried.
 - The lenses of the three bigger models were fitted once. In GPT-2, a second fit on the same texts gave the same numbers to within 0.1 points, and two fits on other texts stayed within 0.7 points.
 
-## Closest work
+## Is this new?
 
-- [Verbalizable Representations Form a Global Workspace in Language Models](https://transformer-circuits.pub/2026/workspace/): the J-lens itself
-- [R-lens](https://www.alignmentforum.org/posts/nv8oedrnLXKRzNEL9/r-lens-making-j-lens-more-faithful-on-early-layers) and [J++ lens](https://www.lesswrong.com/posts/nc9dHfcB22JdMzGbr/paper-j-lens-jacobian-filtering-enables-more-faithful): better slopes
-- [J-Lens: A Failed Replication on GPT-2](https://www.lesswrong.com/posts/tgn3pD2gLpZvepkWk/j-lens-a-failed-replication-on-gpt-2): tests next-word prediction only
-- [A Mathematical Theory of the Jacobian Lens](https://arxiv.org/pdf/2610.31955): how consistent directions are across texts
-- [Tuned Lens](https://arxiv.org/abs/2303.08112) and [Future Lens](https://arxiv.org/abs/2311.04897): tables fitted to predict what the model says next, or a few words later. The removal lens is fitted on what changes when the state is taken out. Neither was tested here
-- [The Hydra Effect](https://arxiv.org/abs/2307.15771) and [Conditional Co-Ablation](https://arxiv.org/abs/2607.01940): when one part of a model is taken out, other parts step in. The second one looks for those backups by taking the main part out first, much like the fairer test here does with words
-- [Copy Suppression](https://arxiv.org/abs/2310.04625): the GPT-2 head that pushes down words that already appeared
+*Searched on 30 December 2026 and 1 January 2027. A search can miss things, so this is what turned up, not proof.*
+
+**Most of the pieces were known:**
+
+| Idea used here | Where it was before |
+|---|---|
+| Checking a lens by changing the model | The [Tuned Lens](https://arxiv.org/abs/2303.08112) paper erases the directions its lens relies on, and compares what that does to the lens and to the model. The [J-lens paper](https://transformer-circuits.pub/2026/workspace/) takes out or swaps single lens directions, and the J-lens does better there than the logit lens and the tuned lens. [neuron-lens](https://github.com/stdlogits/neuron-lens/blob/main/docs/findings/reading-neurons.md) compares the logit lens, the J-lens and the R-lens with what really happens when one neuron is turned up or switched off, at every depth of Qwen3 8B |
+| Early in a model, an effect depends on the sentence | neuron-lens shows it for single neurons. [A Mathematical Theory of the Jacobian Lens](https://arxiv.org/pdf/2610.31955) and [When the Expected Jacobian Misleads](https://doi.org/10.5281/zenodo.22096417) look at what averaging the slopes loses |
+| The J-lens is weak early on and in small models | The J-lens paper says so about early layers. [J-Lens: A Failed Replication on GPT-2](https://www.lesswrong.com/posts/tgn3pD2gLpZvepkWk/j-lens-a-failed-replication-on-gpt-2) and [The Jacobian Lens Does Not Certify at 1B](https://doi.org/10.5281/zenodo.21303812) test the next word in small models |
+| A lens fitted to what the model says misses hidden steps | The J-lens paper shows it for the tuned lens, and [Neel Nanda's review](https://www.greaterwrong.com/posts/zFJ3ZdQwrTWE9jT5S/a-review-of-anthropic-s-global-workspace-paper) of it explains why. The removal lens has the same weakness |
+| Taking the average state out of a reading | [The Centered J-lens](https://www.greaterwrong.com/posts/JCJWfr7t6sKy4cwWw/the-centered-j-lens-1) |
+| Taking out one thing can mislead, because others cover for it | For parts of a model: [The Hydra Effect](https://arxiv.org/abs/2307.15771), [The Curse of Multiple Mediators](https://arxiv.org/abs/2606.27510) and [Conditional Co-Ablation](https://arxiv.org/abs/2607.01940), which takes the main part out first, much like the fairer key here does with words. For pieces of the input: [RISE](https://arxiv.org/abs/2602.01378) |
+| Words cover for each other through attention | [GIM](https://arxiv.org/abs/2505.17630) describes this effect |
+| Fitting a simple model to deletions | [ContextCite](https://arxiv.org/abs/2409.00729) does it for the parts of a prompt |
+| What a feature is about and what it does can differ | [Sparse Autoencoders Encode Both Concepts and Functions](https://arxiv.org/pdf/2607.24645) and [Query Lens](https://arxiv.org/abs/2606.07617) |
+
+**What did not turn up anywhere:**
+
+1. Grading the words a lens names against taking out everything the model holds at a word, at several depths of several models.
+2. A lens fitted on such removals, with or without the look-alike words blanked first.
+3. That covering words can change which of two lenses comes out ahead.
+
+So this project adds a test, a lens and a warning about the test. It doesn't add a new theory.
+
+**Also close:**
+
+- [R-lens](https://www.alignmentforum.org/posts/nv8oedrnLXKRzNEL9/r-lens-making-j-lens-more-faithful-on-early-layers) and [J++ lens](https://www.lesswrong.com/posts/nc9dHfcB22JdMzGbr/paper-j-lens-jacobian-filtering-enables-more-faithful): better slopes. [Causal Concept Swap Eval](https://github.com/wassname/causal-concept-swap-eval) ranks such lenses by how well swapping one of their directions changes an answer
+- [Future Lens](https://arxiv.org/abs/2311.04897): reads the words a few places ahead out of one state. Like the tuned lens, it is fitted to what the model says, not to what changes when the state is taken out
+- [Short Horizons and Sparse Concepts](https://arxiv.org/abs/2608.25347): what the J-lens measures, worked out on paper
+- [MicroLens](https://arxiv.org/pdf/2611.13322): what can be read out of a state is not always what the model uses
 - [AtP*](https://arxiv.org/abs/2403.00745): where slope-based guesses about swapping a state go wrong
-- [Sparse Autoencoders Encode Both Concepts and Functions](https://arxiv.org/pdf/2607.24645) and [Pre-Intervention Prediction of SAE Steering Side Effects](https://arxiv.org/pdf/2606.08365): how much a feature's effect changes between contexts
+- [Copy Suppression](https://arxiv.org/abs/2310.04625): the GPT-2 head that pushes down words that already appeared
+- [Pre-Intervention Prediction of SAE Steering Side Effects](https://arxiv.org/pdf/2606.08365): how much a feature's effect changes between contexts
 
 ## The code, piece by piece
 
